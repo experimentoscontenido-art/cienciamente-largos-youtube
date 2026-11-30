@@ -1,0 +1,60 @@
+name: Producir Video Largo
+
+permissions:
+  contents: write
+
+on:
+  repository_dispatch:
+    types: [producir_video]
+
+jobs:
+  producir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar que escenas.json este disponible
+        env:
+          CARPETA: ${{ github.event.client_payload.id_ejecucion }}
+        run: |
+          for i in 1 2 3 4 5; do
+            if [ -f "$CARPETA/escenas.json" ]; then
+              echo "escenas.json encontrado."
+              break
+            fi
+            echo "Esperando escenas.json (intento $i)..."
+            sleep 5
+            git pull origin main
+          done
+          if [ ! -f "$CARPETA/escenas.json" ]; then
+            echo "Error: no se encontro $CARPETA/escenas.json"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias Python y FFmpeg
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Generar todos los audios TTS
+        env:
+          CARPETA: ${{ github.event.client_payload.id_ejecucion }}
+        run: python3 generar_audios.py "$CARPETA"
+
+      - name: Descargar medios y ensamblar video 16:9
+        env:
+          CARPETA: ${{ github.event.client_payload.id_ejecucion }}
+        run: python3 ensamblar_video.py "$CARPETA"
+
+      - name: Publicar video_final.mp4 en Release temporal
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CARPETA: ${{ github.event.client_payload.id_ejecucion }}
+        run: |
+          gh release create "video-$CARPETA" "$CARPETA/video_final.mp4" \
+            --title "Video $CARPETA" \
+            --notes "Render automatico de video largo"
