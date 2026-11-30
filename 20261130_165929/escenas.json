@@ -1,0 +1,242 @@
+[
+  {
+    "texto": "En la oscuridad abisal, donde la presión supera los 100 MPa, microbios invisibles prosperan. ¿Cómo es posible que la vida florezca bajo una carga tan extrema? Este misterio nos lleva al corazón de los extremófilos, los verdaderos supervivientes del planeta.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/09/14/304019_large.mp4",
+    "prompt_imagen": "dark ocean trench with faint bioluminescent microbes swimming, high pressure atmosphere, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En los años 80 y 90, biólogos descubrieron que la vida no solo tolera la acidez o el calor, sino que lo abraza. Desde lagos subglaciales en la Antártida hasta la Fosa de las Marianas, los microbios demuestran una flexibilidad asombrosa, sobreviviendo a bajas temperaturas, alta presión y ausencia de luz.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/11/03/94457-643067829_large.mp4",
+    "prompt_imagen": "subglacial lake beneath Antarctic ice, microbial mats visible, icy surroundings, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El Programa Internacional de Descubrimientos Oceánicos halló microorganismos activos en sedimentos que alcanzan los 120 °C, a más de un kilómetro bajo el lecho marino en la zona de subducción de la Fosa de Nankai. Estas temperaturas se registran en los sedimentos, no en el agua libre, y los microbios allí presentes están adaptados a combinar calor extremo y alta presión.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://pixabay.com/get/g0636e252c7317dea145851a7739eacd56f3d09100cc66f1398db874781da79ca669579ae0052786db8a9259e86328c33171866e7c4283f2ac08869a2c04b75df_1280.jpg",
+    "prompt_imagen": "cross‑section of ocean floor showing hot sediment layers at 120°C with thriving microbial colonies, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Entre los barófilos destacan Thermococcus barophilus, Shewanella y Moritella, que se encuentran a profundidades de hasta 9 000 m. Estas especies combinan resistencia a la presión con tolerancia al calor, convirtiéndose en auténticos poliextremófilos capaces de crecer a más de 100 MPa y a temperaturas cercanas a los 100 °C.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/02/29/2333-157269889_large.mp4",
+    "prompt_imagen": "microscopic view of Thermococcus barophilus cells under high pressure, vibrant colors, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "¿Qué nos dice todo esto sobre la habitabilidad fuera de la Tierra? Si la vida puede prosperar en sedimentos a 120 °C y bajo más de 100 MPa en nuestro planeta, los ambientes subsuperficiales de Marte o de lunas heladas como Europa podrían albergar microbios adaptados a condiciones similares. La búsqueda continúa.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/12/03/244754_large.mp4",
+    "prompt_imagen": "Mars subsurface environment with icy layers and potential microbial habitats, scientific illustration, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En el laboratorio de la Universidad de Gante, Tom Gheysens expuso esporas de Bacillus a una temperatura de 420 °C durante varios minutos en un horno de alta temperatura. Tras enfriar el horno, comprobó que una fracción de las esporas seguía viable, aunque no había evidencia de germinación. El experimento muestra que la viabilidad de algunas esporas puede resistir temperaturas mucho más altas que el punto de ebullición del agua, sin necesidad de presiones especiales.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Calor infernal: bacterias que sobreviven a 420 °C",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/10/27/136768-764934447_large.mp4",
+    "prompt_imagen": "microscopic view of Bacillus spores inside a high‑temperature furnace, glowing orange heat, scientific lab background, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La resistencia de esas esporas se debe a extremoenzimas, proteínas con estructuras altamente estabilizadas por residuos hidrofóbicos y puentes salinos. Estas características aumentan la energía necesaria para la desnaturalización, permitiendo que la actividad catalítica se mantenga incluso a temperaturas extremas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/08/18/4572-179384394_large.mp4",
+    "prompt_imagen": "artistic rendering of a thermostable enzyme, highlighted hydrophobic cores and salt bridges, laboratory setting, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los hipertermófilos que habitan sedimentos a 120 °C emplean chaperonas moleculares. Estas proteínas capturan a las cadenas parcialmente desdobladas y las guían de nuevo a su conformación funcional antes de que el calor irreversible las dañe, un mecanismo esencial para su viabilidad en entornos termales.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2017/04/10/8625-212638612_large.mp4",
+    "prompt_imagen": "close‑up illustration of molecular chaperone assisting a protein under heat stress, vibrant colors, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El Programa Internacional de Descubrimientos Oceánicos encontró comunidades microbianas activas en sedimentos a 120 °C, a más de un kilómetro bajo el lecho marino. Estas comunidades comparten la estrategia de proteínas reforzadas, lo que sugiere una solución evolutiva convergente para la vida en ambientes termales profundos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/08/19/85674-591865490_large.mp4",
+    "prompt_imagen": "submarine view of deep‑sea vent with glowing microbial mats on hot sediments, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La capacidad de algunas esporas para permanecer viables a 420 °C tiene implicaciones astrobiológicas. Si la vida terrestre puede tolerar temperaturas superiores a las de la superficie de Venus, nichos subsuperficiales de planetas y lunas calientes podrían albergar formas microbianas con mecanismos de protección similares.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/02/19/21531-318988171_large.mp4",
+    "prompt_imagen": "concept art of a rocky exoplanet with volcanic surface, underground microbial habitat illuminated, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En biotecnología, las extremoenzimas ya se utilizan en procesos industriales que requieren altas temperaturas, como la producción de bio‑etanol y la síntesis de compuestos farmacéuticos. Su robustez permite reducir el consumo energético y abrir rutas químicas que antes eran inviables.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/07/08/3741-174188012_large.mp4",
+    "prompt_imagen": "industrial bioreactor glowing with heat, showing thermostable enzymes at work, scientists monitoring, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En las fosas más profundas, a diez mil metros bajo la superficie, la presión supera los 100 MPa, equivalentes a millones de toneladas sobre cada metro cuadrado. Allí, los barófilos prosperan, demostrando que la vida no solo resiste, sino que florece bajo una fuerza aplastante que para nosotros sería fatal.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Presión abisal: vida bajo millones de toneladas",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/05/19/212554_large.mp4",
+    "prompt_imagen": "dark abyssal trench, faint bioluminescent particles drifting, high‑contrast lighting, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Thermococcus barophilus es un poliextremófilo que combina termofilia y barofilia. Crece en un rango de 80 °C a 100 °C y a profundidades de hasta 11 000 metros, usando enzimas que mantienen su estructura proteica bajo calor y presión extremos, una adaptación basada en una composición única de aminoácidos que favorece el plegamiento estable.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "microscopic view of Thermococcus barophilus cells, orange‑red archaeal shapes, surrounding high‑pressure water bubbles, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Shewanella y Moritella, dos géneros bacterianos, fueron aislados a profundidades de aproximadamente 10 000 metros en la Fosa de las Marianas. Estas especies utilizan la respiración anaeróbica con metales, aprovechando los compuestos sulfúricos del sedimento, y sobreviven gracias a membranas flexibles que evitan la desnaturalización bajo presión.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/10/02/90544-623004704_large.mp4",
+    "prompt_imagen": "Shewanella cells attached to mineral surfaces, dark sediment background, subtle glow indicating metabolic activity, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los hábitats de 10 000‑11 000 metros están compuestos por lodos finos, basaltos y cristales de hielo. La escasez de luz obliga a los microbios a depender de la quimiosíntesis, extrayendo energía de compuestos químicos como sulfuro de hidrógeno y hierro, creando micro‑ecosistemas autosuficientes.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/05/12/3142-166335943_large.mp4",
+    "prompt_imagen": "vast abyssal plain with layered sediments, faint hydrothermal plumes, basaltic outcrops, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Estas investigaciones amplían la frontera de la habitabilidad. Si la vida puede prosperar bajo 100 MPa y temperaturas de hasta 120 °C en la Tierra, los océanos subsuperficiales de lunas como Europa o Encélado podrían albergar ecosistemas similares. En ese sentido, los barófilos son hipótesis clave para la astrobiología, aunque aún no se han detectado directamente en esos mundos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/03/15/110877-689510466_large.mp4",
+    "prompt_imagen": "artist’s impression of Europa’s subsurface ocean, icy crust above, microbial swarms illuminated by faint light, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Además, las enzimas de estos organismos, llamadas extremoenzimas, funcionan a presiones y temperaturas donde las proteínas convencionales colapsan. La biotecnología ya explora su uso en procesos industriales de alta presión, aunque la evidencia sobre su aplicación a gran escala sigue siendo limitada y requiere más estudios.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/04/29/275498_large.mp4",
+    "prompt_imagen": "laboratory scene with high‑pressure reactor, glowing samples, scientists in lab coats, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En las profundidades abisales, donde la presión supera los 110 MPa y la temperatura alcanza los 120 °C, prosperan los poliextremófilos, organismos que combinan la termofilia y la barofilia. Estos microbios demuestran que la vida no solo tolera, sino que florece bajo extremos simultáneos.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Poliextremófilos: la combinación de calor y presión",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2015/08/11/312-135977474_large.mp4",
+    "prompt_imagen": "dark abyssal ocean floor with glowing microbial mats, high pressure environment, scientific illustration, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Thermococcus barophilus es el ejemplo emblemático: a 2 km bajo el lecho marino crece a 85 °C y soporta presiones de varios cientos de megapascales. Su membrana está reforzada por dietilfosfatidilcolina, mientras que sus proteínas presentan una alta proporción de aminoácidos hidrofóbicos que estabilizan el plegamiento.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "microscopic view of Thermococcus barophilus cells, highlighted membranes and proteins, deep sea background, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los estudios de Tom Gheysens revelaron que esporas de Bacillus pueden sobrevivir a 420 °C en laboratorio, lo que sugiere que la resistencia térmica se potencia cuando la presión también es alta. La compactación de la estructura de la espora reduce la deshidratación y protege el ADN contra la desnaturalización.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/05/08/116358-707531459_large.mp4",
+    "prompt_imagen": "close‑up of bacterial spores under a stylized heat wave, scientific style, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En la Fosa de Nankai, el Programa Internacional de Descubrimientos Oceánicos aisló microbios que crecen a 120 °C bajo 1,2 km de sedimento. Entre sus enzimas destaca la DNA polimerasa barófila de Thermococcus barophilus, que mantiene la actividad catalítica pese a la desnaturalización potencial.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/09/05/26572-358053422_large.mp4",
+    "prompt_imagen": "illustration of deep‑sea drilling rig extracting hot sediment, glowing microbes, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La composición de aminoácidos es clave: aumentos de arginina, tirosina y prolina favorecen puentes iónicos y estructuras secundarias rígidas. Estas sustituciones reducen la flexibilidad excesiva y permiten que las enzimas mantengan su forma activa bajo presión y calor extremos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/06/15/42154-431423229_large.mp4",
+    "prompt_imagen": "3D molecular model highlighting arginine, tyrosine, proline residues in a protein, scientific illustration, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Para la astrobiología, los poliextremófilos son laboratorios vivos. Sus hábitats son análogos a los subsuelos marcianos o a lunas oceánicas como Europa, donde la presión del agua líquida y el calor geotérmico coexisten, sugiriendo que la vida podría persistir bajo capas de hielo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2017/03/20/8453-209292199_large.mp4",
+    "prompt_imagen": "Mars subsurface scene with icy crust, liquid water pocket, microbial life glowing, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La biotecnología ya aprovecha estas enzimas: la PCR barófila permite amplificar ADN a altas presiones, y las lipasas termobáricas mejoran procesos industriales bajo condiciones severas. Cada descubrimiento amplía el rango de herramientas que la humanidad puede emplear en medicina y energía.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2017/08/03/11111-228400364_large.mp4",
+    "prompt_imagen": "laboratory setup with high‑pressure PCR machine, glowing DNA strands, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los descubrimientos de microbios que prosperan a 120 °C, bajo 100 MPa y en sedimentos a más de un kilómetro bajo el lecho marino redefinen los límites de la habitabilidad. Cada hallazgo muestra que la vida no necesita la comodidad de la superficie; se adapta a condiciones que antes parecían imposibles.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Más allá de la Tierra: implicaciones astrobiológicas y futuro",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/09/28/132828-754950578_large.mp4",
+    "prompt_imagen": "close‑up of hydrothermal vent microbial mats on the ocean floor, glowing filaments, high contrast lighting, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los barófilos como Thermococcus barophilus, hallados a 10 000 metros de profundidad, combinan resistencia a la presión y a temperaturas extremas. Su capacidad para plegar proteínas bajo millones de toneladas de presión sugiere que mundos oceánicos, como las lunas Europa y Encélado, podrían albergar ecosistemas similares bajo sus hielos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/03/27/34388-402333322_large.mp4",
+    "prompt_imagen": "artistic rendering of an icy moon with a subsurface ocean teeming with microscopic life, soft blue tones, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Las esporas bacterianas viables de 40 millones de años, descubiertas por estudios de científicos internacionales, demuestran una resistencia a la radiación que supera cualquier expectativa. Si esas esporas pueden sobrevivir en la Tierra durante eones, la panspermia —la transferencia de vida entre planetas— se vuelve una hipótesis mucho más plausible.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/09/16/131495-750569063_large.mp4",
+    "prompt_imagen": "microscopic view of ancient bacterial spores embedded in rock, illuminated with scientific lighting, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los estudios de Tom Gheysens, que mantuvieron viables esporas de Bacillus a 420 °C (788 °F), abren la puerta a enzimas hipertermófilas que funcionan en procesos industriales extremos. Estas extremoenzimas pueden revolucionar la producción de biocombustibles, la degradación de residuos y la síntesis de fármacos bajo condiciones que antes eran inviables.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2023/06/06/166062-833909378_large.mp4",
+    "prompt_imagen": "laboratory scene with scientists handling glowing enzyme samples in high‑temperature reactors, modern equipment, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los lagos subglaciales antárticos, a medio kilómetro bajo el hielo, albergan comunidades microbianas que funcionan como laboratorios naturales de vida bajo condiciones análogas a Marte. Cada muestra extraída nos brinda pistas sobre cómo buscar biosignaturas en el subsuelo marciano con futuros rovers y sondas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/10/16/27983-366792823_large.mp4",
+    "prompt_imagen": "drilling rig penetrating Antarctic ice to reveal a dark subglacial lake, with microbial mats visible, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En conclusión, los extremófilos no solo amplían nuestro concepto de dónde puede existir la vida, sino que también ofrecen herramientas biotecnológicas que pueden transformar nuestra sociedad. Si te fascina este viaje desde lo profundo de la Tierra hasta los confines del cosmos, suscríbete a CienciaMente y comparte tus ideas en los comentarios.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2023/12/06/192281-892475127_large.mp4",
+    "prompt_imagen": "friendly scientist speaking to camera with galaxy background, inviting viewers to subscribe, 16:9 no text, no words, no logos, no icons"
+  }
+]
