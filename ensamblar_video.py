@@ -1,0 +1,327 @@
+import glob
+import json
+import math
+import os
+import random
+import subprocess
+import sys
+import urllib.parse
+import requests
+
+id_ejecucion = sys.argv[1]
+carpeta = id_ejecucion
+
+TRANS_ESCENA = "fade"
+DUR_TRANS_ESCENA = 0.35
+
+TRANS_CAPITULOS = ["fadeblack", "smoothleft", "smoothright", "wiperight"]
+TRANS_CAPITULO_ELEGIDA = random.choice(TRANS_CAPITULOS)
+DUR_TRANS_CAPITULO = 0.5
+
+HEADERS_DESCARGA = {
+    "User-Agent": "CienciaMenteBot/1.0 (https://github.com/experimentoscontenido-art/cienciamente-largos)"
+}
+
+
+def duracion_media(ruta):
+    resultado = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", ruta],
+        capture_output=True, text=True
+    )
+    if resultado.returncode != 0:
+        return None
+    datos = json.loads(resultado.stdout)
+    dur = datos.get("format", {}).get("duration")
+    return float(dur) if dur else None
+
+
+def validar_video(ruta):
+    resultado = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=codec_type,width,height", "-of", "json", ruta],
+        capture_output=True, text=True
+    )
+    if resultado.returncode != 0:
+        return False
+    try:
+        streams = json.loads(resultado.stdout).get("streams", [])
+        return len(streams) > 0 and (duracion_media(ruta) or 0) > 0.3
+    except Exception:
+        return False
+
+
+def validar_imagen(ruta):
+    resultado = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=codec_type", "-of", "json", ruta],
+        capture_output=True, text=True
+    )
+    return resultado.returncode == 0
+
+
+def descargar_archivo(url, destino):
+    try:
+        with requests.get(url, headers=HEADERS_DESCARGA, stream=True, timeout=60) as r:
+            r.raise_for_status()
+            with open(destino, "wb") as f:
+                for chunk in r.iter_content(chunk_size=65536):
+                    if chunk:
+                        f.write(chunk)
+        return os.path.exists(destino) and os.path.getsize(destino) > 1000
+    except Exception as e:
+        print(f"Error descargando {url}: {e}")
+        return False
+
+
+def preparar_medio_escena(i, escena):
+    ruta_vid = f"{carpeta}/medio_{i}.mp4"
+    ruta_img = f"{carpeta}/medio_{i}.jpg"
+
+    # Si n8n ya subio una imagen local (ej. Cloudflare), usarla directo
+    if os.path.exists(f"{carpeta}/escena_{i}.jpg"):
+        return "image", f"{carpeta}/escena_{i}.jpg"
+
+    tipo = escena.get("tipo_medio", "image")
+    url = escena.get("url_medio", "")
+
+    if url:
+        if tipo == "video":
+            if descargar_archivo(url, ruta_vid) and validar_video(ruta_vid):
+                return "video", ruta_vid
+            print(f"Escena {i}: fallo video, intentando respaldo...")
+        else:
+            if descargar_archivo(url, ruta_img) and validar_imagen(ruta_img):
+                return "image", ruta_img
+            print(f"Escena {i}: fallo imagen, intentando respaldo...")
+
+    # Respaldo 1: imagen Pollinations 16:9
+    prompt = escena.get("prompt_imagen") or "scientific documentary abstract background, cinematic lighting, no text"
+    url_poll = (
+        "https://image.pollinations.ai/prompt/"
+        + urllib.parse.quote(prompt)
+        + "?width=1280&height=720&nologo=true&model=flux"
+    )
+    if descargar_archivo(url_poll, ruta_img) and validar_imagen(ruta_img):
+        return "image", ruta_img
+
+    # Respaldo 2: fondo azul oscuro generado con FFmpeg para nunca romper la corrida
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=#0b132b:s=1920x1080:d=1",
+        "-frames:v", "1", ruta_img
+    ], check=True)
+    return "image", ruta_img
+
+
+with open(f"{carpeta}/escenas.json", "r", encoding="utf-8") as f:
+    escenas = json.load(f)
+
+n = len(escenas)
+print(f"Total de escenas: {n} | Transicion de capitulo: {TRANS_CAPITULO_ELEGIDA}")
+
+duraciones = []
+for i in range(n):
+    dur = duracion_media(f"{carpeta}/escena_{i}.mp3")
+    if not dur:
+        raise RuntimeError(f"No se pudo leer duracion de escena_{i}.mp3")
+    duraciones.append(dur)
+    print(f"Escena {i}: {dur:.2f}s | nuevo_capitulo={escenas[i].get('es_nuevo_capitulo', False)}")
+
+# Calcular duracion de transicion que sale de cada escena i hacia i+1
+trans_saliente = []
+for i in range(n - 1):
+    es_cap = escenas[i + 1].get("es_nuevo_capitulo", False)
+    trans_saliente.append(DUR_TRANS_CAPITULO if es_cap else DUR_TRANS_ESCENA)
+
+# Dividir en bloques de max 6 escenas (para no agotar RAM en FFmpeg xfade)
+TAM_BLOQUE = 6
+bloques = [list(range(start, min(start + TAM_BLOQUE, n))) for start in range(0, n, TAM_BLOQUE)]
+
+clips = []
+for i in range(n):
+    dur = duraciones[i]
+    # Solo agregamos tiempo extra si i NO es el ultimo clip de su bloque
+    es_ultimo_de_bloque = any(i == b[-1] for b in bloques)
+    extra = 0.0 if es_ultimo_de_bloque else trans_saliente[i]
+    dur_clip = dur + extra
+
+    tipo_medio, ruta_medio = preparar_medio_escena(i, escenas[i])
+    clip_out = f"{carpeta}/clip_{i}.mp4"
+
+    if tipo_medio == "video":
+        subprocess.run([
+            "ffmpeg", "-y", "-stream_loop", "-1", "-i", ruta_medio,
+            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
+            "-an", "-t", f"{dur_clip:.3f}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            clip_out
+        ], check=True)
+    else:
+        frames = math.ceil(dur_clip * 30) + 5
+        subprocess.run([
+            "ffmpeg", "-y", "-loop", "1", "-i", ruta_medio,
+            "-vf", (
+                "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
+                f"zoompan=z='min(zoom+0.0007,1.15)':d={frames}:"
+                "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30,format=yuv420p"
+            ),
+            "-an", "-t", f"{dur_clip:.3f}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            clip_out
+        ], check=True)
+
+    clips.append(clip_out)
+
+# Ensamblar cada bloque con xfade
+archivos_bloque = []
+for b_idx, indices in enumerate(bloques):
+    bloque_out = f"{carpeta}/bloque_{b_idx}.mp4"
+    if len(indices) == 1:
+        subprocess.run(["cp", clips[indices[0]], bloque_out], check=True)
+    else:
+        inputs = []
+        for idx in indices:
+            inputs += ["-i", clips[idx]]
+
+        filtro = ""
+        offset = duraciones[indices[0]]
+        salida_actual = "[0:v]"
+
+        for k in range(1, len(indices)):
+            idx_actual = indices[k]
+            idx_prev = indices[k - 1]
+            es_cap = escenas[idx_actual].get("es_nuevo_capitulo", False)
+            tipo_t = TRANS_CAPITULO_ELEGIDA if es_cap else TRANS_ESCENA
+            dur_t = trans_saliente[idx_prev]
+
+            etiqueta_salida = f"[v{k}]" if k < len(indices) - 1 else "[vout]"
+            filtro += f"{salida_actual}[{k}:v]xfade=transition={tipo_t}:duration={dur_t}:offset={offset:.3f}{etiqueta_salida};"
+            salida_actual = etiqueta_salida
+            if k < len(indices) - 1:
+                offset += duraciones[idx_actual]
+
+        filtro = filtro.rstrip(";")
+        subprocess.run([
+            "ffmpeg", "-y", *inputs,
+            "-filter_complex", filtro,
+            "-map", "[vout]",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            bloque_out
+        ], check=True)
+
+    archivos_bloque.append(bloque_out)
+
+# Concatenar todos los bloques sin recodificar
+with open(f"{carpeta}/lista_bloques.txt", "w", encoding="utf-8") as f:
+    for b in archivos_bloque:
+        f.write(f"file '{os.path.basename(b)}'\n")
+
+subprocess.run([
+    "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+    "-i", f"{carpeta}/lista_bloques.txt",
+    "-c", "copy", f"{carpeta}/video_mudo.mp4"
+], check=True)
+
+# Unir toda la narracion
+with open(f"{carpeta}/lista_audio.txt", "w", encoding="utf-8") as f:
+    for i in range(n):
+        f.write(f"file 'escena_{i}.mp3'\n")
+
+subprocess.run([
+    "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+    "-i", f"{carpeta}/lista_audio.txt",
+    f"{carpeta}/narracion_completa.wav"
+], check=True)
+
+duracion_total = sum(duraciones)
+
+# Elegir musica aleatoria de assets/music/ en loop con fade out final
+musicas = sorted(glob.glob("assets/music/*.mp3"))
+if musicas:
+    musica_elegida = random.choice(musicas)
+    print(f"Musica elegida: {musica_elegida}")
+    fade_inicio = max(0, duracion_total - 3.0)
+    subprocess.run([
+        "ffmpeg", "-y",
+        "-i", f"{carpeta}/narracion_completa.wav",
+        "-stream_loop", "-1", "-i", musica_elegida,
+        "-filter_complex",
+        f"[0:a]volume=1.56[narracion];"
+        f"[1:a]volume=0.18,afade=t=in:st=0:d=2,afade=t=out:st={fade_inicio:.2f}:d=3[musica];"
+        f"[narracion][musica]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[audio_final]",
+        "-map", "[audio_final]",
+        f"{carpeta}/audio_con_musica.wav"
+    ], check=True)
+    audio_base = f"{carpeta}/audio_con_musica.wav"
+else:
+    audio_base = f"{carpeta}/narracion_completa.wav"
+
+# Calcular timestamps donde empieza un nuevo capitulo para poner sonido de transicion
+puntos_capitulos = []
+acumulado = 0.0
+for i in range(n):
+    if i > 0 and escenas[i].get("es_nuevo_capitulo", False):
+        puntos_capitulos.append(acumulado)
+    acumulado += duraciones[i]
+
+efectos = sorted(glob.glob("assets/efectos/*.mp3"))
+if efectos and puntos_capitulos:
+    efecto_elegido = random.choice(efectos)
+    print(f"Efecto de capitulo elegido: {efecto_elegido} en {len(puntos_capitulos)} puntos")
+    inputs_ef = []
+    for _ in puntos_capitulos:
+        inputs_ef += ["-i", efecto_elegido]
+
+    filtro_ef = "[0:a]anull[base];"
+    mezcla = ["[base]"]
+    for idx, punto in enumerate(puntos_capitulos):
+        delay_ms = int(punto * 1000)
+        et = f"[ef{idx}]"
+        filtro_ef += f"[{idx+1}:a]adelay={delay_ms}|{delay_ms},volume=0.45{et};"
+        mezcla.append(et)
+
+    filtro_ef += "".join(mezcla) + (
+        f"amix=inputs={len(mezcla)}:duration=first:dropout_transition=0:normalize=0[mix];"
+        f"[mix]alimiter=limit=0.95[aout]"
+    )
+    subprocess.run([
+        "ffmpeg", "-y", "-i", audio_base, *inputs_ef,
+        "-filter_complex", filtro_ef, "-map", "[aout]",
+        f"{carpeta}/audio_final.wav"
+    ], check=True)
+    audio_para_video = f"{carpeta}/audio_final.wav"
+else:
+    audio_para_video = audio_base
+
+# Render final 1080p + Logo arriba a la derecha (si existe assets/logo.png)
+logo_path = "assets/logo.png"
+if os.path.exists(logo_path):
+    subprocess.run([
+        "ffmpeg", "-y",
+        "-i", f"{carpeta}/video_mudo.mp4",
+        "-i", audio_para_video,
+        "-i", logo_path,
+        "-filter_complex",
+        "[2:v]scale=140:-1,format=rgba,colorchannelmixer=aa=0.75[logo];"
+        "[0:v][logo]overlay=x=W-w-40:y=40[vfinal]",
+        "-map", "[vfinal]", "-map", "1:a",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "21",
+        "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
+        "-r", "30",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart", "-shortest",
+        f"{carpeta}/video_final.mp4"
+    ], check=True)
+else:
+    subprocess.run([
+        "ffmpeg", "-y",
+        "-i", f"{carpeta}/video_mudo.mp4",
+        "-i", audio_para_video,
+        "-c:v", "libx264", "-preset", "fast", "-crf", "21",
+        "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
+        "-r", "30",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart", "-shortest",
+        f"{carpeta}/video_final.mp4"
+    ], check=True)
+
+print("Video final largo generado correctamente.")
