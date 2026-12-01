@@ -12,14 +12,14 @@ id_ejecucion = sys.argv[1]
 carpeta = id_ejecucion
 
 TRANS_ESCENA = "fade"
-DUR_TRANS_ESCENA = 0.35
+DUR_TRANS_ESCENA = 0.25
 
 TRANS_CAPITULOS = ["fadeblack", "smoothleft", "smoothright", "wiperight"]
 TRANS_CAPITULO_ELEGIDA = random.choice(TRANS_CAPITULOS)
-DUR_TRANS_CAPITULO = 0.5
+DUR_TRANS_CAPITULO = 0.45
 
 HEADERS_DESCARGA = {
-    "User-Agent": "CienciaMenteBot/1.0 (https://github.com/experimentoscontenido-art/cienciamente-largos)"
+    "User-Agent": "CienciaMenteBot/1.0 (https://github.com/experimentoscontenido-art/cienciamente-largos-youtube)"
 }
 
 
@@ -51,6 +51,8 @@ def validar_video(ruta):
 
 
 def validar_imagen(ruta):
+    if not os.path.exists(ruta) or os.path.getsize(ruta) < 12000:
+        return False
     resultado = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
          "-show_entries", "stream=codec_type", "-of", "json", ruta],
@@ -77,7 +79,6 @@ def preparar_medio_escena(i, escena):
     ruta_vid = f"{carpeta}/medio_{i}.mp4"
     ruta_img = f"{carpeta}/medio_{i}.jpg"
 
-    # Si n8n ya subio una imagen local (ej. Cloudflare), usarla directo
     if os.path.exists(f"{carpeta}/escena_{i}.jpg"):
         return "image", f"{carpeta}/escena_{i}.jpg"
 
@@ -94,17 +95,16 @@ def preparar_medio_escena(i, escena):
                 return "image", ruta_img
             print(f"Escena {i}: fallo imagen, intentando respaldo...")
 
-    # Respaldo 1: imagen Pollinations 16:9
-    prompt = escena.get("prompt_imagen") or "scientific documentary abstract background, cinematic lighting, no text"
+    prompt = escena.get("prompt_imagen") or "scientific documentary scene, dramatic cinematic lighting, ultra detailed, no text, no logos"
     url_poll = (
         "https://image.pollinations.ai/prompt/"
         + urllib.parse.quote(prompt)
-        + "?width=1280&height=720&nologo=true&model=flux"
+        + f"?width=1280&height=720&nologo=true&model=flux&enhance=true&seed={1000 + i}"
     )
-    if descargar_archivo(url_poll, ruta_img) and validar_imagen(ruta_img):
-        return "image", ruta_img
+    for _ in range(2):
+        if descargar_archivo(url_poll, ruta_img) and validar_imagen(ruta_img):
+            return "image", ruta_img
 
-    # Respaldo 2: fondo azul oscuro generado con FFmpeg para nunca romper la corrida
     subprocess.run([
         "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=#0b132b:s=1920x1080:d=1",
         "-frames:v", "1", ruta_img
@@ -124,22 +124,19 @@ for i in range(n):
     if not dur:
         raise RuntimeError(f"No se pudo leer duracion de escena_{i}.mp3")
     duraciones.append(dur)
-    print(f"Escena {i}: {dur:.2f}s | nuevo_capitulo={escenas[i].get('es_nuevo_capitulo', False)}")
+    print(f"Escena {i}: {dur:.2f}s | cap={escenas[i].get('es_nuevo_capitulo', False)} | {escenas[i].get('tipo_medio')}")
 
-# Calcular duracion de transicion que sale de cada escena i hacia i+1
 trans_saliente = []
 for i in range(n - 1):
     es_cap = escenas[i + 1].get("es_nuevo_capitulo", False)
     trans_saliente.append(DUR_TRANS_CAPITULO if es_cap else DUR_TRANS_ESCENA)
 
-# Dividir en bloques de max 6 escenas (para no agotar RAM en FFmpeg xfade)
 TAM_BLOQUE = 6
 bloques = [list(range(start, min(start + TAM_BLOQUE, n))) for start in range(0, n, TAM_BLOQUE)]
 
 clips = []
 for i in range(n):
     dur = duraciones[i]
-    # Solo agregamos tiempo extra si i NO es el ultimo clip de su bloque
     es_ultimo_de_bloque = any(i == b[-1] for b in bloques)
     extra = 0.0 if es_ultimo_de_bloque else trans_saliente[i]
     dur_clip = dur + extra
@@ -157,12 +154,16 @@ for i in range(n):
         ], check=True)
     else:
         frames = math.ceil(dur_clip * 30) + 5
+        if i % 2 == 0:
+            zp = f"zoompan=z='min(zoom+0.0012,1.18)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+        else:
+            zp = f"zoompan=z='if(lte(zoom,1.0005),1.18,max(1.001,zoom-0.0012))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+
         subprocess.run([
             "ffmpeg", "-y", "-loop", "1", "-i", ruta_medio,
             "-vf", (
                 "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
-                f"zoompan=z='min(zoom+0.0007,1.15)':d={frames}:"
-                "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30,format=yuv420p"
+                f"{zp},format=yuv420p"
             ),
             "-an", "-t", f"{dur_clip:.3f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -171,7 +172,6 @@ for i in range(n):
 
     clips.append(clip_out)
 
-# Ensamblar cada bloque con xfade
 archivos_bloque = []
 for b_idx, indices in enumerate(bloques):
     bloque_out = f"{carpeta}/bloque_{b_idx}.mp4"
@@ -210,7 +210,6 @@ for b_idx, indices in enumerate(bloques):
 
     archivos_bloque.append(bloque_out)
 
-# Concatenar todos los bloques sin recodificar
 with open(f"{carpeta}/lista_bloques.txt", "w", encoding="utf-8") as f:
     for b in archivos_bloque:
         f.write(f"file '{os.path.basename(b)}'\n")
@@ -221,7 +220,6 @@ subprocess.run([
     "-c", "copy", f"{carpeta}/video_mudo.mp4"
 ], check=True)
 
-# Unir toda la narracion
 with open(f"{carpeta}/lista_audio.txt", "w", encoding="utf-8") as f:
     for i in range(n):
         f.write(f"file 'escena_{i}.mp3'\n")
@@ -234,7 +232,6 @@ subprocess.run([
 
 duracion_total = sum(duraciones)
 
-# Elegir musica aleatoria de assets/music/ en loop con fade out final
 musicas = sorted(glob.glob("assets/music/*.mp3"))
 if musicas:
     musica_elegida = random.choice(musicas)
@@ -255,7 +252,6 @@ if musicas:
 else:
     audio_base = f"{carpeta}/narracion_completa.wav"
 
-# Calcular timestamps donde empieza un nuevo capitulo para poner sonido de transicion
 puntos_capitulos = []
 acumulado = 0.0
 for i in range(n):
@@ -292,7 +288,6 @@ if efectos and puntos_capitulos:
 else:
     audio_para_video = audio_base
 
-# Render final 1080p + Logo arriba a la derecha (si existe assets/logo.png)
 logo_path = "assets/logo.png"
 if os.path.exists(logo_path):
     subprocess.run([
