@@ -29,13 +29,15 @@ PRONUNCIACIONES = {
     "CienciaMente": "Ciencia Mente",
     "ADN": "a de ene",
     "ARN": "a erre ene",
+    "VIH": "ve i hache",
+    "NK": "ene ka",
+    "CRISPR": "crisper",
     "CO2": "dióxido de carbono",
     "CO₂": "dióxido de carbono",
     "H2O": "hache dos o",
     "UV": "ultravioleta",
 }
 
-# Tildes arcaicas que confunden a la voz (ej. "éstas" leido como "estás")
 TILDES_ARCAICAS = {
     "éste": "este",
     "ésta": "esta",
@@ -52,7 +54,6 @@ TILDES_ARCAICAS = {
     "sólo": "solo",
 }
 
-# Unidades sensibles a mayusculas/minusculas o simbolos
 UNIDADES_EXACTAS = {
     "°C": " grados Celsius",
     "°F": " grados Fahrenheit",
@@ -81,7 +82,6 @@ UNIDADES_EXACTAS = {
     "ml": " mililitros",
 }
 
-# Unidades cortas que solo se expanden si van pegadas o justo despues de un numero
 UNIDADES_TRAS_NUMERO = {
     "Pa": ("pascal", "pascales"),
     "km": ("kilómetro", "kilómetros"),
@@ -178,26 +178,21 @@ def entero_a_palabras(n):
 
 def _convertir_numero(m):
     s = m.group(0)
-
-    # 1.234,56
     if re.fullmatch(r"\d{1,3}(?:\.\d{3})+,\d+", s):
         entero_str, dec_str = s.split(",")
         entero = int(entero_str.replace(".", ""))
         dec_txt = entero_a_palabras(int(dec_str)) if len(dec_str) <= 2 else " ".join(entero_a_palabras(int(d)) for d in dec_str)
         return f"{entero_a_palabras(entero)} punto {dec_txt}"
 
-    # 13.000 / 1.250.000 / 13,000
     if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", s) and not s.startswith("0"):
         return entero_a_palabras(int(re.sub(r"[.,]", "", s)))
 
-    # 1.3 / 1,3 / 0.125
     if re.fullmatch(r"\d+[.,]\d+", s):
         entero_str, dec_str = re.split(r"[.,]", s)
         entero = int(entero_str)
         dec_txt = entero_a_palabras(int(dec_str)) if len(dec_str) <= 2 else " ".join(entero_a_palabras(int(d)) for d in dec_str)
         return f"{entero_a_palabras(entero)} punto {dec_txt}"
 
-    # Entero simple
     if re.fullmatch(r"\d+", s):
         val = int(s)
         if val <= 999_999_999:
@@ -207,24 +202,23 @@ def _convertir_numero(m):
 
 
 def normalizar_para_voz(texto):
-    # 0. Corregir tildes arcaicas que confunden acentuacion
+    # Limpiar simbolos raros (guiones no separables, circunflejos)
+    texto = texto.replace("\u2011", "-").replace("^", "")
+
     for mala, buena in TILDES_ARCAICAS.items():
         texto = re.sub(r"(?<!\w)" + re.escape(mala) + r"(?!\w)", buena, texto)
         texto = re.sub(r"(?<!\w)" + re.escape(mala.capitalize()) + r"(?!\w)", buena.capitalize(), texto)
 
-    # 1. Miles separados por espacio: "13 000" -> "13000"
     texto = re.sub(
         r"(?<![\d.,])\d{1,3}(?:[" + ESPACIOS_MILES + r"]\d{3})+(?!\d)",
         lambda m: re.sub("[" + ESPACIOS_MILES + "]", "", m.group(0)),
         texto,
     )
 
-    # 2. Unidades exactas (pueden ir pegadas a un numero: "50MPa" -> "50 megapascales")
     for simbolo, lectura in UNIDADES_EXACTAS.items():
         texto = re.sub(r"(\d)\s*" + re.escape(simbolo) + r"(?!\w)", r"\1" + lectura, texto)
         texto = re.sub(r"(?<!\w)" + re.escape(simbolo) + r"(?!\w)", lectura.strip(), texto)
 
-    # 3. Unidades cortas solo cuando siguen a un numero
     def _reemplazar_unidad_num(m):
         num = m.group(1)
         u = m.group(2)
@@ -235,13 +229,9 @@ def normalizar_para_voz(texto):
     patron_u = "|".join(sorted(UNIDADES_TRAS_NUMERO.keys(), key=len, reverse=True))
     texto = re.sub(rf"(\d+(?:[.,]\d+)?)\s*({patron_u})(?![\w/²³])", _reemplazar_unidad_num, texto)
 
-    # 4. Porcentajes
     texto = re.sub(r"\s*%", " por ciento", texto)
-
-    # 5. Todos los numeros restantes a palabras
     texto = re.sub(r"\d+(?:[.,]\d+)*", _convertir_numero, texto)
 
-    # 6. Pronunciacion de palabras/siglas
     for palabra, lectura in PRONUNCIACIONES.items():
         patron = r"(?<!\w)" + re.escape(palabra) + r"(?!\w)"
         texto = re.sub(patron, lectura, texto, flags=re.IGNORECASE if palabra.islower() else 0)
