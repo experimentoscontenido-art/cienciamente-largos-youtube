@@ -35,6 +35,21 @@ def duracion_media(ruta):
     return float(dur) if dur else None
 
 
+def dimensiones_imagen(ruta):
+    resultado = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height", "-of", "json", ruta],
+        capture_output=True, text=True
+    )
+    if resultado.returncode != 0:
+        return 1920, 1080
+    try:
+        s = json.loads(resultado.stdout)["streams"][0]
+        return int(s.get("width", 1920)), int(s.get("height", 1080))
+    except Exception:
+        return 1920, 1080
+
+
 def validar_video(ruta):
     resultado = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -51,7 +66,7 @@ def validar_video(ruta):
 
 
 def validar_imagen(ruta):
-    if not os.path.exists(ruta) or os.path.getsize(ruta) < 12000:
+    if not os.path.exists(ruta) or os.path.getsize(ruta) < 10000:
         return False
     resultado = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -79,7 +94,7 @@ def preparar_medio_escena(i, escena):
     ruta_vid = f"{carpeta}/medio_{i}.mp4"
     ruta_img = f"{carpeta}/medio_{i}.jpg"
 
-    if os.path.exists(f"{carpeta}/escena_{i}.jpg"):
+    if os.path.exists(f"{carpeta}/escena_{i}.jpg") and validar_imagen(f"{carpeta}/escena_{i}.jpg"):
         return "image", f"{carpeta}/escena_{i}.jpg"
 
     tipo = escena.get("tipo_medio", "image")
@@ -99,7 +114,7 @@ def preparar_medio_escena(i, escena):
     url_poll = (
         "https://image.pollinations.ai/prompt/"
         + urllib.parse.quote(prompt)
-        + f"?width=1280&height=720&nologo=true&model=flux&enhance=true&seed={1000 + i}"
+        + f"?width=1280&height=720&nologo=true&seed={1000 + i}"
     )
     for _ in range(2):
         if descargar_archivo(url_poll, ruta_img) and validar_imagen(ruta_img):
@@ -153,22 +168,39 @@ for i in range(n):
             clip_out
         ], check=True)
     else:
+        w, h = dimensiones_imagen(ruta_medio)
         frames = math.ceil(dur_clip * 30) + 5
         if i % 2 == 0:
-            zp = f"zoompan=z='min(zoom+0.0012,1.18)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+            zp = f"zoompan=z='min(zoom+0.0011,1.15)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
         else:
-            zp = f"zoompan=z='if(lte(zoom,1.0005),1.18,max(1.001,zoom-0.0012))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+            zp = f"zoompan=z='if(lte(zoom,1.0005),1.15,max(1.001,zoom-0.0011))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
 
-        subprocess.run([
-            "ffmpeg", "-y", "-loop", "1", "-i", ruta_medio,
-            "-vf", (
-                "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
-                f"{zp},format=yuv420p"
-            ),
-            "-an", "-t", f"{dur_clip:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            clip_out
-        ], check=True)
+        if (w / max(h, 1)) < 0.90:
+            # Foto vertical (ej. retrato o fosil en Wikipedia): fondo desenfocado estilo documental
+            filtro_img = (
+                f"[0:v]split=2[a][b];"
+                f"[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=25:5,eq=brightness=-0.12[bg];"
+                f"[b]scale=1920:980:force_original_aspect_ratio=decrease[fg];"
+                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,{zp},format=yuv420p"
+            )
+            subprocess.run([
+                "ffmpeg", "-y", "-i", ruta_medio,
+                "-filter_complex", filtro_img,
+                "-an", "-t", f"{dur_clip:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                clip_out
+            ], check=True)
+        else:
+            subprocess.run([
+                "ffmpeg", "-y", "-i", ruta_medio,
+                "-vf", (
+                    "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
+                    f"{zp},format=yuv420p"
+                ),
+                "-an", "-t", f"{dur_clip:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                clip_out
+            ], check=True)
 
     clips.append(clip_out)
 
