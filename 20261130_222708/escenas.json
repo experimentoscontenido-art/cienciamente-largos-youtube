@@ -1,0 +1,498 @@
+[
+  {
+    "texto": "Imagina una tetera flotando en el vacío, invisible para todos, pero que insiste en existir en tu imaginación y desafía tu lógica cotidiana.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A floating teapot in a dark void, subtly illuminated, with a surreal atmosphere, ultra detailed, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Esta es la Gran Tetera de Russell, el famoso experimento mental que cuestiona cómo defendemos la existencia de dioses invisibles.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Bertrand_Russell_in_1936.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Portrait of Bertrand Russell speaking at a podium, vintage style, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Russell la presentó en una charla de filosofía, diciendo que si pudieras probar que no hay una tetera orbitando entre Marte y Venus, nadie te criticaría.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A whimsical illustration of a tiny teapot orbiting between two planets, stylized, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "¿Qué tiene que ver esa tetera con la cerámica milenaria de Shigaraki, Japón, y su historia de fuego y silencio?",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Traditional Shigaraki pottery displayed on a wooden table, warm lighting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En el siglo ocho, el emperador Shōmu mandó construir baldosas para su palacio, iniciando la tradición del horno Anagama en la cuenca del lago Biwa.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/05/13/23592-337668424_medium.mp4",
+    "prompt_imagen": "Ancient Japanese palace with craftsmen laying tiles, historical atmosphere, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los hornos que sobrevivieron del periodo Kamakura y Muromachi todavía chispean, liberando hierro que tiñe la arcilla de un cálido naranja.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A traditional Japanese kiln glowing with orange flames, close-up of clay inside, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Murata Jūkō, maestro del té, introdujo la estética wabi‑suki, apreciando la imperfección de esas piezas humildes y rugosas que reflejan la transitoriedad de la vida.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/d/df/Landscape_attributed_to_Murata_Shuko_%28Nomura_Art_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "prompt_imagen": "Portrait of Murata Jūkō in a tea garden, holding a simple tea bowl, soft lighting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "A partir de mil quinientos veinte, Takeno Shō‑ō y Sen no Rikyū patrocinaron el estilo Rikyu Shigaraki, gris como la cerámica coreana.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Sen_no_Rikyu_JPN_%28cropped%29.jpg/1280px-Sen_no_Rikyu_JPN_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Sen no Rikyū demonstrating tea ceremony with a gray Shigaraki bowl, serene setting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En mil seiscientos treinta y cinco, la familia Todo bajo Kobori Enshū impulsó el refinado Enshū Shigaraki, ideal para la ceremonia del té.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/9/99/Kobori_Ensyu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Kobori Enshū arranging tea utensils, showcasing Enshū Shigaraki pottery, elegant atmosphere, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Mientras el fuego modela la arcilla, la mente humana modela ideas sobre lo divino, como la gran tetera que nadie ve.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Abstract visual of fire shaping clay juxtaposed with a faint outline of a teapot in a philosophical setting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El problema del mal plantea una paradoja: si un ser es omnipotente, omnibenevolente y omnisciente, ¿por qué persiste el sufrimiento?",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A symbolic scale balancing a bright sun and a dark cloud, representing good and evil, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Alvin Plantinga respondió que la capacidad de prevenir todo mal podría estar limitada por lógicas que ni siquiera comprendemos en el vasto cosmos de la razón.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/AlvinPlantinga.JPG/1280px-AlvinPlantinga.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Alvin Plantinga speaking at a conference, background of abstract cosmic patterns, thoughtful expression, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En el siglo ocho, bajo el mandato del emperador Shōmu, surgió la primera producción de baldosas en Shigaraki, marcando el origen cerámico.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "La cerámica Shigaraki: historia y técnica",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Emperor_Shomu.jpg/1280px-Emperor_Shomu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "A solemn ancient Japanese palace courtyard with craftsmen laying roof tiles, misty hills in background, sunrise light, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El territorio de Shigaraki, a orillas del lago Biwa, provee una arcilla arenosa de tono naranja cálido, esencial para su distintiva apariencia.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/08/09/225661_medium.mp4",
+    "prompt_imagen": "Panoramic view of Lake Biwa with gentle waves reflecting sunrise, surrounding hills dotted with clay pits, hyper realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Tres de los seis hornos antiguos datan del año mil doscientos setenta y ocho, ubicados en Kamagatani, Minami‑Matsuo y Goinoki.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Kamagatani01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Ancient Japanese kiln ruins nestled in forest, moss-covered stones, soft daylight filtering through trees, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El horno Anagama, tipo cueva, permite la oxidación libre del hierro, creando los característicos colores grises y rojizos de la cerámica.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Anagama_kiln.svg/1280px-Anagama_kiln.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Inside view of a traditional Anagama kiln, elongated tunnel with fire glowing, orange flames licking walls, atmospheric, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Durante el periodo Kamakura, el horno que aún se conserva muestra la transición de técnicas rudimentarias a procesos más refinados.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/6/61/Buddha_in_Nirvana_%28Death_of_Sakyamuni%29%2C_Kamakura_period%2C_13th_century%2C_wood_-_Tokyo_National_Museum_-_DSC05096.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "prompt_imagen": "Stone kiln from Kamakura era, aged timber supports, subtle smoke rising, historic Japanese setting, ultra detailed, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En el periodo Muromachi, la cerámica Shigaraki alcanzó reconocimiento por su vínculo con la ceremonia del té.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Marishiten_Riding_a_Boar%2C_Muromachi_period%2C_Honolulu_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "prompt_imagen": "Elegant tea ceremony room with Shigaraki tea bowl on bamboo mat, soft lantern light, Muromachi aesthetic, high fidelity, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Murata Jūkō introdujo la estética wabi‑suki, valorando la imperfección y la simplicidad en los vasos de Shigaraki.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Portrait of Murata Juko in traditional robes, holding a cracked Shigaraki tea bowl, subtle smile, muted colors, cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "A partir de mil quinientos veinte, Takeno Shō‑ō y Sen no Rikyū patrocinaron el estilo Rikyu Shigaraki, gris como cerámica coreana.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sen_no_Rikyu_JPN.jpg/1280px-Sen_no_Rikyu_JPN.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Sen no Rikyū inspecting a grey Shigaraki bowl, garden backdrop, early morning mist, serene atmosphere, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La familia Todo, bajo la dirección de Kobori Enshū, impulsó el estilo Enshū Shigaraki en el año mil seiscientos treinta y cinco.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/9/99/Kobori_Ensyu.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Kobori Enshu presenting an Enshū Shigaraki tea bowl to a samurai, elegant garden pavilion, golden light, detailed, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El proceso de cocción dura varias horas, donde el fuego asciende lentamente, impregnando la pieza con marcas de humo y ceniza.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Time‑lapse of a Shigaraki piece inside a kiln, flames rising, smoke swirling, ember glow, cinematic rhythm, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Al retirar la pieza, el artesano observa la superficie rugosa, testimonio de la interacción entre la arcilla y el fuego libre.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Artisan gently lifting a freshly fired Shigaraki bowl, steam rising, hands weathered, close‑up texture detail, hyper realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Así, la cerámica Shigaraki sigue viva, conectando siglos de tradición con la búsqueda contemporánea de belleza imperfecta.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Modern studio displaying Shigaraki bowls beside minimalist sculptures, soft natural light, calm ambience, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En la bruma matutina del lago Biwa, la arcilla rojiza susurra su origen milenario mientras el horno Anagama se prepara.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Shigaraki y la ceremonia del té",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/01/31/198696-908378278_medium.mp4",
+    "prompt_imagen": "early morning mist over a vast lake, reddish clay banks, traditional Anagama kiln opening, cinematic lighting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Murata Jūkō, maestro del wabi‑suki, contempla la primera taza rota, descubriendo la belleza de la imperfección.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "elderly Japanese tea master examining a cracked tea bowl, subtle smile, rustic tea room, soft shadows, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El aroma del té verde se mezcla con el humo del fuego, revelando la conexión entre la cerámica y la meditación.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/04/04/34971-405203352_medium.mp4",
+    "prompt_imagen": "steam rising from a tea kettle, green tea leaves, gentle fire glow, tranquil atmosphere, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Takeno Shō‑ō, patrocinador de la corte, ordena una serie de cuencos grisáceos que imitan la cerámica coreana.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "noble Japanese patron examining gray Shigaraki bowls, Korean ceramic influence visible, elegant tatami room, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los artesanos moldean la arcilla bajo la luz de la luna, dejando marcas que recuerdan la lluvia sobre la tierra.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "potters shaping clay outdoors at night, moonlight reflecting on wet surfaces, delicate hand movements, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Sen no Rikyū, visionario del té, prescribe el estilo Rikyu Shigaraki, gris como la niebla de la montaña.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "sen no rykyu standing beside a gray Shigaraki tea bowl, misty mountain backdrop, serene expression, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El horno de Kamagatani, datado en mil doscientos setenta y ocho, conserva el fuego que forjó la primera pieza.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "historic stone kiln interior, ancient fire glowing, aged wooden tools, atmospheric depth, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Kobori Enshū, bajo la familia Todo, impulsa el estilo Enshū Shigaraki en mil seiscientos treinta y cinco, con tonos cálidos y líneas elegantes.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/d/df/Tea_Ceremony_at_Gokokuji_Temple_Kobori_Enshu_Ryu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "prompt_imagen": "kobori enshu presenting a warm-toned Shigaraki tea set, refined lines, aristocratic garden, subtle sunlight, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los artesanos de Minami‑Matsuo perfeccionan la oxidación del hierro, creando manchas rojizas que parecen fuego atrapado.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/03/20/341304_medium.mp4",
+    "prompt_imagen": "close-up of clay surface with reddish iron stains, glowing like captured fire, macro lens effect, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En la ceremonia, cada taza cuenta una historia: del emperador Shōmu, del palacio, y del silencio que abraza la taza.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Emperor_Shomu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "prompt_imagen": "portrait of emperor shomu in ancient robes, background of Shigaraki palace, subtle aura, contemplative mood, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los visitantes saborean el té, percibiendo la unión entre la tierra de Shigaraki y la filosofía del wabi‑suki.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/07/13/44571-439924966_medium.mp4",
+    "prompt_imagen": "group of people sipping tea in a minimalist tea room, serene expressions, soft natural light, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Así, la cerámica Shigaraki se convierte en puente entre la historia, la estética y la búsqueda de la armonía interior.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/05/28/214082_medium.mp4",
+    "prompt_imagen": "symbolic bridge made of Shigaraki pottery fragments spanning a calm river, sunrise glow, poetic atmosphere, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El eco de los antiguos hornos sigue resonando en cada sorbo, recordando que la imperfección es la verdadera perfección.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "http://images-assets.nasa.gov/video/GSFC_20181203_Arrival_m12166_OSIRIS-REx/GSFC_20181203_Arrival_m12166_OSIRIS-REx~medium.mp4",
+    "prompt_imagen": "echoing sound waves visualized over a rustic kiln, tea steam merging with ancient vibrations, ethereal mood, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Imagina una noche estrellada mientras la voz plantea la eterna cuestión: ¿puede un dios todopoderoso y benevolente coexistir con el sufrimiento?",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "El problema del mal: lógica y evidencias",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A night sky full of stars, a contemplative narrator silhouette, soft ambient lighting, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Recordamos a Epicuro, filósofo griego, quien preguntó: si Dios puede y quiere evitar el mal, ¿por qué el mundo lo permite en la historia?",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Epikouros_BM_1843.jpg/1280px-Epikouros_BM_1843.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "A marble bust of Epicurus in a classical garden, gentle sunrise, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "David Hume resumió el dilema en una fórmula sencilla: si Dios es omnipotente, omnibenevolente y omnisciente, entonces no debería existir mal alguno.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/David_Hume_Ramsay.jpg/1280px-David_Hume_Ramsay.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Portrait of David Hume seated by a candlelit desk, 18th century attire, thoughtful expression, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Esta lógica se convierte en el problema lógico del mal: premisa uno afirma la imposibilidad del mal bajo esas cualidades divinas; premisa dos confirma su presencia para la humanidad.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Animated diagram of logical premises and conclusion, dark background, glowing text boxes, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La conclusión tradicional, Cuno, sostiene que Dios, tal como se define, no existe; sin embargo, filósofos contemporáneos ofrecen contraargumentos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Two scholars debating in a modern lecture hall, intense gestures, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Alvin Plantinga introduce la defensa del libre albedrío, señalando que Dios podría limitar su intervención para preservar la autenticidad humana para el futuro.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Alvin_Plantinga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Portrait of Alvin Plantinga speaking at a podium, warm lighting, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Otra respuesta es la teodicea del sufrimiento necesario, que argumenta que el dolor permite el desarrollo de virtudes como la compasión para la sociedad.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Illustration of a person helping another in a storm, symbolic light breaking through clouds, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Santo Tomás de Aquino propone que el mal es una privación del bien, no una entidad creada, y por tanto no contradice a Dios para los creyentes.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/1280px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Statue of Thomas Aquinas in a cathedral, shafts of light, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En contraste, la versión evidencial del problema del mal evalúa la probabilidad de un dios dadas las atrocidades observadas en la historia humana en nuestro planeta.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "World map with red markers on sites of tragedies, statistical overlay, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los escépticos citan guerras, pandemias y desastres naturales como evidencia de que un ser benevolente no interviene eficazmente.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Collage of war ruins, hospital scenes, flood waters, somber tone, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los teístas responden señalando que el libre albedrío humano y las leyes naturales explican el caos sin negar la existencia divina para la humanidad.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A sunrise over a calm landscape, symbolizing hope, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Así, el debate sigue vivo, alimentando la reflexión ética y la búsqueda de sentido frente al sufrimiento que nos rodea cada día.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Close-up of a thoughtful face looking out a window, rain outside, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Al cerrar este capítulo, invitamos a seguir explorando los misterios de la fe y la razón en el próximo episodio de CienciaMente en nuestro viaje.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Animated logo of CienciaMente fading in, background of stars and books, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Imaginemos una tetera gigante emergiendo del lago Biwa, su superficie rugosa refleja siglos de fuego y silencio cerámico, mientras las olas susurran viejas leyendas.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Misterio y futuro: ¿Qué nos dice la Gran Tetera?",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2023/08/11/175579-853849692_medium.mp4",
+    "prompt_imagen": "A massive ceramic teapot rising from a serene lake at sunrise, orange‑warm clay texture, rippling water around it, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En la colina de Shigaraki, los hornos anagama siguen respirando fuego, transformando la arcilla del lecho del lago en piezas que cantan la historia.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/3/37/Jar%2C_Anonymous_LACMA_63.16.1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Traditional Japanese anagama kiln on a hillside, orange clay dust swirling, flames licking the interior, cinematic lighting, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Murata Juko introdujo la estética wabi‑suki, abrazando la imperfección como espejo del sufrimiento humano y la búsqueda de serenidad.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Portrait of a contemplative tea master in a simple tea room, soft natural light, rustic ceramic bowl, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Sen no Rikyū, siglos después, patrocinó el Rikyu Shigaraki, una cerámica gris que evoca la quietud de los montes cubiertos de niebla.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Portrait_of_Sen_no_Riky%C5%AB_with_his_Death_Poem_MET_LC-TR_123_20_2020_sr1-014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "prompt_imagen": "Elegant gray Shigaraki tea bowl placed on a bamboo mat, misty mountain backdrop, subtle shadows, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Kobori Enshū, bajo la familia Todo, impulsó el estilo Enshū Shigaraki en mil seiscientos treinta y cinco.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Refined Enshū Shigaraki vase displayed in a noble hall, golden light filtering through paper screens, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El problema del mal plantea una paradoja: si un ser supremo puede y quiere evitar el sufrimiento, ¿por qué el dolor persiste en el mundo?",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Abstract representation of a philosophical dilemma, dark clouds above a bright horizon, symbolic scales, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Alvin Plantinga responde que la libertad humana introduce limitaciones lógicas, permitiendo que el mal exista sin negar la omnipotencia divina.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/AlvinPlantinga.JPG/1280px-AlvinPlantinga.JPG?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Thoughtful philosopher standing before a chalkboard filled with logical symbols, soft focus, intellectual atmosphere, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Las teodiceas buscan justificar el sufrimiento como camino hacia una mayor bondad, una visión que resuena en la ceremonia del té.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/02/11/107395-678526483_medium.mp4",
+    "prompt_imagen": "Quiet tea ceremony in a tatami room, steam rising from a ceramic cup, gentle hands, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Cada grieta en la cerámica Shigaraki recuerda que la belleza surge de la ruptura, como la fe que se fortalece tras la duda.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Close‑up of a cracked orange clay pot, light highlighting the fissures, poetic atmosphere, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Miramos la Gran Tetera y nos preguntamos: ¿qué futuro nos reserva la unión de tradición milenaria y pensamiento crítico?",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Silhouette of a giant teapot against a starry sky, horizon hinting at sunrise, contemplative mood, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Si la cerámica nos habla de fuego y transformación, la filosofía nos invita a encender la llama del interrogante interno.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Person holding a glowing ember near a ceramic piece, warm light illuminating a thoughtful face, ultra realistic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Gracias por acompañarnos en este viaje; suscríbanse a CienciaMente, compartan sus reflexiones en los comentarios y sigamos explorando juntos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Closing screen with a subtle abstract background, inviting atmosphere, ultra realistic 16:9, no text, no words, no logos, no icons"
+  }
+]
