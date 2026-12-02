@@ -1,0 +1,442 @@
+[
+  {
+    "texto": "En las sombras del planeta yace un corredor de oscuridad, una hendidura tan profunda que desafía la imaginación humana y nos invita a explorar.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2018/05/11/16160-269534741_medium.mp4",
+    "prompt_imagen": "A vast, dark ocean trench with faint light at the surface, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Estas fosas oceánicas, también llamadas fosas marinas, son trincheras estrechas y profundas que se sitúan en los bordes continentales o junto a arcos volcánicos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/03/22/341704_medium.mp4",
+    "prompt_imagen": "Narrow, deep ocean trench along a continental margin, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Predominan en el Pacífico, donde seis de ellas superan los diez mil metros, convirtiéndose en los puntos más profundos del planeta y revelan un mundo inexplorado.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Carousel_Crucero%2C_2004_-_panoramio_%28cropped%29.jpg/1280px-Carousel_Crucero%2C_2004_-_panoramio_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Map view of the Pacific Ocean highlighting six deep trenches exceeding ten thousand meters, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Una fosa típica tiene forma de V asimétrica: su pared interior se inclina entre ocho y veinte grados, mientras la exterior apenas cinco grados.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/08/28/228699_medium.mp4",
+    "prompt_imagen": "Cross‑section diagram of a V‑shaped ocean trench showing steep inner slope and gentle outer slope, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Estas pendientes extremas nacen donde una placa oceánica se hunde bajo otra, proceso llamado subducción, que moldea el fondo marino y crea ciclos geológicos duraderos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/12/10/321083_medium.mp4",
+    "prompt_imagen": "Illustration of oceanic plate subducting beneath another plate, forming a trench, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La profundidad exacta depende del ángulo de subducción y de la edad de la litosfera que se hunde, explicando la diferencia entre el Pacífico occidental y oriental.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Side view of subduction zone showing varying angles and older versus younger oceanic crust, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "A pesar de la oscuridad perpetua y la presión aplastante, la vida persiste: pequeños moluscos y peces bioluminiscentes habitan estas aguas heladas en el fondo abismal.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2015/09/18/797-318214648_medium.mp4",
+    "prompt_imagen": "Bioluminescent fish and tiny mollusks swimming near a dark trench floor, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Estos organismos, aunque diminutos, generan su propio resplandor, creando un espectáculo de luces que parece un cielo estrellado bajo el mar inexplorado y misterioso.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/10/16/310227_medium.mp4",
+    "prompt_imagen": "Close‑up of glowing marine creatures illuminating the abyss like stars, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La temperatura en el interior de una fosa se mantiene constante cerca de cuatro grados Celsius, idéntica a la del agua profunda en cualquier océano.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/04/27/209665_medium.mp4",
+    "prompt_imagen": "Cold, dark water column at four degrees Celsius deep in the ocean, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Estas condiciones extremas convierten a las fosas en laboratorios naturales, donde la ciencia puede observar adaptaciones únicas que desafían nuestras teorías biológicas y nos inspiran a reimaginar la vida.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/01/20/197486-905015022_medium.mp4",
+    "prompt_imagen": "Scientists in a submersible studying trench fauna, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En el fondo del océano, dos gigantes de roca chocan: la placa oceánica se hunde bajo su vecina, dibujando una profunda depresión.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Cómo nace una fosa: la danza de las placas tectónicas",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/08/19/85674-591865490_medium.mp4",
+    "prompt_imagen": "Two massive tectonic plates converging under the ocean, one sliding beneath the other, forming a trench, cinematic lighting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Este proceso se llama subducción, y la zona resultante se conoce como fosa marina, una de las cuencas más profundas del planeta.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/02/07/32070-390497820_medium.mp4",
+    "prompt_imagen": "A cross‑section view of a subduction zone showing a deep ocean trench, dark water, subtle light rays, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Un ejemplo clásico es la fosa de Perú‑Chile, nacida del choque entre la placa sudamericana y la oceánica Nazca Plate.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/2/24/NazcaPlate.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Map highlighting the Nazca Plate subducting beneath the South American Plate near the Peru‑Chile trench, vivid colors, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En esa zona la presión genera terremotos poderosos, capaces de desencadenar tsunamis que alcanzan costas lejanas como Japón o Indonesia.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/03/20/266375_medium.mp4",
+    "prompt_imagen": "A seismic wave propagating from an underwater fault, followed by a towering tsunami approaching a coastline, dramatic lighting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Cuando la placa sumergida llega a la astenosfera, su material se funde y el magma asciende, alimentando volcanes en la superficie.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/05/26/354976_medium.mp4",
+    "prompt_imagen": "Molten magma rising through the mantle beneath a subduction zone, bright orange streams, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Si ambas placas son oceánicas, el magma forma arcos de islas como las Aleutianas, Japón, Filipinas, Sonda y las Antillas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/02/11/2119-155244112_medium.mp4",
+    "prompt_imagen": "A chain of volcanic islands rising from the sea, misty horizons, sunrise glow, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Junto a esos arcos aparecen fosas adyacentes, como la famosa Mariana Trench, la más profunda conocida en la Tierra.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "The Mariana Trench viewed from a submersible, abyssal darkness, faint bioluminescent creatures, ultra‑wide perspective, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Cuando la placa oceánica se introduce bajo una continental, la compresión levanta una cordillera, como los majestuosos Andes, y también crea una fosa.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Panoramic_view_Andes-Chile.jpg/1280px-Panoramic_view_Andes-Chile.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "The Andes mountain range rising beside a deep ocean trench, clouds swirling, dramatic shadows, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La forma de cada fosa depende de cuánta sedimento recibe; la fosa de Tonga‑Kermadec está prácticamente desnuda de depósitos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Kermadec_Arc.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "A barren trench wall of the Tonga‑Kermadec region, sharp edges, clear water, minimal sediment cover, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En contraste, la fosa sur de las Antillas Menores está casi llena de sedimentos, suavizando su perfil y ocultando parte de su profundidad.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/08/20/371682_medium.mp4",
+    "prompt_imagen": "A trench filled with thick layers of sediment, muted colors, soft contours, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Así, la danza constante entre placas talla los abismos más extremos, recordándonos que la Tierra sigue moldeándose bajo nuestros pies.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/05/07/351249_medium.mp4",
+    "prompt_imagen": "Abstract representation of tectonic plates moving like a dance, glowing lines across a dark globe, artistic, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Comprender este proceso nos permite anticipar terremotos, volcanes y los misterios que aún guardan los abismos más profundos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/08/24/86260-593601062_medium.mp4",
+    "prompt_imagen": "Scientists analyzing seismic data on holographic screens, ocean trench models in the background, hopeful atmosphere, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En la zona abisal, entre cuatro mil y seis mil metros, la luz solar desaparece y el agua se vuelve perpetuamente negra.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Vida en la oscuridad: cómo sobreviven los organismos del abismo",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/09/14/304019_medium.mp4",
+    "prompt_imagen": "A dark abyssal zone at four to six thousand meters depth, black water with no sunlight, ultra realistic, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Allí la temperatura ronda los dos o tres grados Celsius y la presión supera setenta y cinco megapascales, condiciones extremas para la vida.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2018/01/18/13823-251868069_medium.mp4",
+    "prompt_imagen": "Cold, high‑pressure water at abyssal depths, thermometer showing two to three degrees Celsius, pressure gauge indicating seventy‑five megapascals, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Sin luz, la fotosíntesis es imposible; la mayoría de los organismos dependen de la nieve marina, materia orgánica que cae desde capas superiores.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/11/28/57669-486125398_medium.mp4",
+    "prompt_imagen": "Rain of organic particles (marine snow) descending through dark water toward the seafloor, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Sobre el lecho, antes de los cuatro mil metros, predominan conchas calcáreas de foraminíferos y zooplancton; bajo ese límite, se disuelven gradualmente.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/09/05/26572-358053422_medium.mp4",
+    "prompt_imagen": "Seafloor covered with calcareous shells of foraminifera and zooplankton above four thousand meters, transitioning to dissolved material below, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El fondo profundo se vuelve una capa de arcilla marrón y sílice, ofreciendo un sustrato blando donde se arrastran criaturas extrañas silenciosas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/01/29/31722-388997376_medium.mp4",
+    "prompt_imagen": "Brown clay and silica mud covering the abyssal floor, strange silent creatures moving across it, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Cerca de chimeneas hidrotermales, bacterias quimiosintéticas convierten compuestos químicos en energía, sustituyendo el papel de las plantas para el ecosistema del abismo entero.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/05/07/351296_medium.mp4",
+    "prompt_imagen": "Hydrothermal vent releasing chemicals, dense clouds of bacteria performing chemosynthesis, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los animales abisales presentan metabolismos lentos, cuerpos flexibles, ausencia de vejigas natatorias y bioluminiscencia azul para comunicarse y atraer presas en la oscuridad.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/03/13/339995_medium.mp4",
+    "prompt_imagen": "Blue bioluminescent glow from a deep‑sea creature in total darkness, showing flexible body and no swim bladder, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El pez tripod, Bathypterois grallator, usa largas aletas como patas, apoyándose en corrientes para permanecer suspendido sin gastar energía en el abismo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Campagne_BIOZAIRE_2_-_Poisson_tr%C3%A9pied_ou_poisson_tripode_%28Ifremer_00574-68561%29_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "Bathypterois grallator perched on the seafloor with its long fin-like legs, gentle currents flowing, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El pulpo Dumbo, conocido como Dumbo octopus, despliega aletas parecidas a orejas que le permiten flotar suavemente entre la penumbra del profundo marino.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Dumbo octopus with ear‑like fins gently gliding in dim abyssal water, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La escasez de oxígeno obliga a muchos a reducir su consumo, adoptando respiración lenta y eficiente que prolonga su vida en el abismo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2015/08/11/312-135977474_medium.mp4",
+    "prompt_imagen": "Silhouette of a deep‑sea creature with minimal bubbles, indicating low‑oxygen adaptation, 16:9 no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En la década de mil novecientos sesenta, el bathyscaph Trieste descendió a diez mil novecientos dieciséis metros, marcando el primer paso humano dentro de la fosa de las Marianas.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Explorando lo imposible: la historia del descubrimiento de las fosas",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bathyscaphe_Trieste.jpg/1280px-Bathyscaphe_Trieste.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "A vintage bathyscaphe Trieste descending into the dark abyss of the Mariana Trench, lights piercing the black water, 16:9 ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El piloto Don Walsh y el oceanógrafo Jacques Piccard observaron por primera vez criaturas bioluminiscentes que brillaban como faros diminutos en la inmensidad silenciosa.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Jacques_Piccard_%281979%29.jpg/1280px-Jacques_Piccard_%281979%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Two explorers inside a submersible witnessing glowing bioluminescent organisms surrounding them in the deep sea, cinematic lighting, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Treinta y cinco años después, el vehículo remoto Kaikō surcó nuevamente la fosa de las Marianas y la de Tonga‑Kermadec, recolectando muestras biológicas inéditas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/JAMSTEC_Deep_Sea_ROV_kaikou7000.jpg/1280px-JAMSTEC_Deep_Sea_ROV_kaikou7000.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Robotic deep‑sea vehicle Kaikō navigating the trench walls, robotic arms collecting specimens, dark water illuminated by its own lights, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los científicos descubrieron que esas muestras contenían comunidades microbianas capaces de vivir sin luz, alimentándose de químicos provenientes de las rocas volcánicas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/03/09/67420-522170569_medium.mp4",
+    "prompt_imagen": "Close‑up view of microscopic microbial mats thriving on volcanic rock in total darkness, subtle bioluminescent glow, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En dos mil doce, el cineasta James Cameron pilotó el Deepsea Challenger a diez mil ochocientos noventa y ocho metros, capturando imágenes de alta resolución.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/c/cd/JamesCameronHWOFOct2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "prompt_imagen": "James Cameron inside the Deepsea Challenger, large windows showing the abyss, high‑definition footage of the trench floor, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Las cámaras del Challenger revelaron una llanura de sedimentos cubierta por extraños organismos que emitían destellos verdes, como estrellas bajo el agua.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/07/27/366796_medium.mp4",
+    "prompt_imagen": "Underwater landscape of a sediment plain illuminated by green‑glowing organisms, cinematic depth of field, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "A principios del siglo veintiuno, el vehículo autónomo Nereus alcanzó la fosa sin tripulación, demostrando la viabilidad de misiones sin humanos a esas profundidades.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://pixabay.com/get/g70e4722350d9aee40a619af98f99c1510487f99446099a83f6332b248e976b0eee70ef300b8d9d85b5e403197a575d44f58c0e562b54b6c53eb0fb57bf353895_1280.jpg",
+    "prompt_imagen": "Sleek autonomous submersible Nereus descending alone into the dark trench, sensors glowing, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Desgraciadamente, en dos mil catorce el Nereus desapareció durante una inmersión en la fosa de las Marianas, recordándonos la fragilidad de la exploración humana.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/08/10/25903-354651327_medium.mp4",
+    "prompt_imagen": "Mysterious dark ocean with faint outline of a vanished submersible, somber atmosphere, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los avances en sonar multihaz y cartografía satelital permitieron trazar la longitud de la fosa de Tonga‑Kermadec, que supera dos mil quinientos kilómetros.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "High‑resolution sonar map overlaying the vast Tonga‑Kermadec Trench stretching across the ocean floor, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Cada misión reveló que los abismos no son desiertos, sino ecosistemas vibrantes donde la luz propia de los organismos sustituye la ausencia solar.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/03/09/67427-522170579_medium.mp4",
+    "prompt_imagen": "Vibrant deep‑sea ecosystem with glowing creatures interacting, dark background contrasted by bioluminescence, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Hoy, los científicos planean nuevas misiones con vehículos híbridos, combinando inteligencia artificial y energía de hidrógeno para explorar los misterios que aún persisten.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Conceptual futuristic submersible powered by hydrogen, AI interfaces glowing, poised above an abyssal trench, 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El cambio climático está comenzando a afectar la zona abisal, aunque la temperatura del agua profunda cambia lentamente y la acidez oceánica amenaza a los organismos calcáreos que forman parte del lecho.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Futuro y misterios: ¿qué nos depara el abismo?",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/09/07/26640-360248682_medium.mp4",
+    "prompt_imagen": "Cinematic wide shot of the deep ocean floor with faint blue light and drifting particles, calm and vast, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los nódulos de manganeso fueron estudiados por científicos escoceses que observaron una posible generación de oxígeno en experimentos, aunque los resultados no han sido replicados.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/04/23/348401_medium.mp4",
+    "prompt_imagen": "Cinematic view of manganese nodules on the deep seabed with soft sediment and dim light, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La extracción de estos nódulos plantea riesgos ambientales, pues podrían alterar hábitats frágiles del fondo abisal.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Cinematic underwater mining scene near fragile seabed habitats with calm blue water, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Las caídas de ballenas crean ecosistemas temporales que pueden durar décadas y ofrecen una ventana única para estudiar la sucesión ecológica en ausencia de luz.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Whalefall_hires.jpg/1280px-Whalefall_hires.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Cinematic whale fall in deep sea with drifting organic matter and faint light, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los científicos también buscan entender por qué los tiburones y otras Chondrichthyes rara vez cruzan el límite hadal, lo que podría revelar límites fisiológicos aún desconocidos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Corl0207_%2828225976491%29.jpg/1280px-Corl0207_%2828225976491%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "prompt_imagen": "Cinematic shark depth in deep ocean with dark water and faint movement, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Estas incógnitas impulsan nuevas misiones con vehículos híbridos y sensores de bajo consumo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/03/09/110248-688187451_medium.mp4",
+    "prompt_imagen": "Cinematic deep vehicle exploring the final ocean point with blue dark water, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La comunidad científica invita al público a seguir sus descubrimientos suscribiéndose a CienciaMente para no perderse futuras revelaciones del profundo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/03/14/204165-923582470_medium.mp4",
+    "prompt_imagen": "Cinematic deep sea scene with scientific team and calm abyss, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El futuro del abismo depende de nuevas preguntas y de la cooperación entre científicos y el público, como se invita a seguir los descubrimientos suscribiéndose a CienciaMente.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/10/02/90544-623004704_medium.mp4",
+    "prompt_imagen": "Cinematic deep mysteries scene with dark ocean and floating particles, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Cada expedición puede cambiar lo que sabemos sobre la vida y los procesos que gobiernan el planeta en las profundidades marinas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/12/01/29722-377405092_medium.mp4",
+    "prompt_imagen": "Cinematic deep expedition near ocean planet with deep blue water, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los misterios del fondo abisal siguen abiertos y la ciencia avanza con método y humildad para seguir buscando respuestas nuevas.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/02/14/258241_medium.mp4",
+    "prompt_imagen": "Cinematic deep questions scene with dark seabed and faint light, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Si quieres seguir descubriendo lo profundo, suscríbete y comenta sobre estos misterios; la comunidad científica invita a seguir los descubrimientos suscribiéndose a CienciaMente.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/08/10/25909-354651334_medium.mp4",
+    "prompt_imagen": "Cinematic deep ocean scene with curious audience and calm abyss, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El abismo guarda secretos que la ciencia todavía no puede explicar; la comunidad científica invita al público a seguir los descubrimientos suscribiéndose a CienciaMente.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2024/06/26/218364_medium.mp4",
+    "prompt_imagen": "Cinematic deep sea scene with open ocean and soft light, no text, no words, no logos, no icons"
+  }
+]
