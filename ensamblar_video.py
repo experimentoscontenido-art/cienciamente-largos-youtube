@@ -19,7 +19,7 @@ TRANS_CAPITULO_ELEGIDA = random.choice(TRANS_CAPITULOS)
 DUR_TRANS_CAPITULO = 0.45
 
 HEADERS_DESCARGA = {
-    "User-Agent": "CienciaMenteBot/1.0 (https://github.com/experimentoscontenido-art/cienciamente-largos-youtube)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 }
 
 
@@ -70,10 +70,13 @@ def validar_imagen(ruta):
         return False
     resultado = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
-         "-show_entries", "stream=codec_type", "-of", "json", ruta],
+         "-show_entries", "stream=codec_type,width,height", "-of", "json", ruta],
         capture_output=True, text=True
     )
-    return resultado.returncode == 0
+    if resultado.returncode != 0:
+        return False
+    w, h = dimensiones_imagen(ruta)
+    return w >= 400 and h >= 300
 
 
 def descargar_archivo(url, destino):
@@ -114,7 +117,7 @@ def obtener_imagen_respaldo(i, escena):
 
 def preparar_medio_escena(i, escena):
     ruta_vid = f"{carpeta}/medio_{i}.mp4"
-    ruta_img = f"{carpeta}/medio_{i}.jpg"
+    ruta_img = f"{carpeta}/medio_{i}.img"
 
     if os.path.exists(f"{carpeta}/escena_{i}.jpg") and validar_imagen(f"{carpeta}/escena_{i}.jpg"):
         return "image", f"{carpeta}/escena_{i}.jpg"
@@ -148,13 +151,13 @@ def renderizar_imagen_clip(i, ruta_medio, dur_clip, clip_out):
             f"[0:v]split=2[a][b];"
             f"[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=25:5,eq=brightness=-0.12[bg];"
             f"[b]scale=1920:980:force_original_aspect_ratio=decrease[fg];"
-            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,{zp},format=yuv420p"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,{zp},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
         )
         subprocess.run([
             "ffmpeg", "-y", "-i", ruta_medio,
             "-filter_complex", filtro_img,
             "-an", "-t", f"{dur_clip:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv",
             clip_out
         ], check=True)
     else:
@@ -162,10 +165,10 @@ def renderizar_imagen_clip(i, ruta_medio, dur_clip, clip_out):
             "ffmpeg", "-y", "-i", ruta_medio,
             "-vf", (
                 "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
-                f"{zp},format=yuv420p"
+                f"{zp},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
             ),
             "-an", "-t", f"{dur_clip:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv",
             clip_out
         ], check=True)
 
@@ -173,7 +176,6 @@ def renderizar_imagen_clip(i, ruta_medio, dur_clip, clip_out):
 def renderizar_video_sin_negro(i, ruta_medio, dur_clip, clip_out, escena):
     dur_vid = duracion_media(ruta_medio) or 0.0
 
-    # Si es video largo (>35s), saltar posibles intros en negro
     if dur_vid > 180:
         seeks = [30.0, 95.0, 220.0]
     elif dur_vid > 35:
@@ -185,21 +187,20 @@ def renderizar_video_sin_negro(i, ruta_medio, dur_clip, clip_out, escena):
         if dur_vid >= (seek + dur_clip + 0.5):
             subprocess.run([
                 "ffmpeg", "-y", "-ss", f"{seek:.2f}", "-i", ruta_medio,
-                "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
+                "-vf", "scale=1920:1080:force_original_aspect_ratio=increase:out_color_matrix=bt709:out_range=tv,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
                 "-an", "-t", f"{dur_clip:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv",
                 clip_out
             ], check=True)
         else:
             subprocess.run([
                 "ffmpeg", "-y", "-stream_loop", "-1", "-i", ruta_medio,
-                "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
+                "-vf", "scale=1920:1080:force_original_aspect_ratio=increase:out_color_matrix=bt709:out_range=tv,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
                 "-an", "-t", f"{dur_clip:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv",
                 clip_out
             ], check=True)
 
-        # Un clip de varios segundos en negro puro pesa 18-30KB; uno real pesa >85KB
         if os.path.exists(clip_out) and os.path.getsize(clip_out) >= 85000:
             return
         print(f"Escena {i}: clip en seek={seek}s salio en negro ({os.path.getsize(clip_out)} bytes), probando otro punto...")
@@ -280,7 +281,7 @@ for b_idx, indices in enumerate(bloques):
             "ffmpeg", "-y", *inputs,
             "-filter_complex", filtro,
             "-map", "[vout]",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv",
             bloque_out
         ], check=True)
 
@@ -370,13 +371,14 @@ if os.path.exists(logo_path):
         "ffmpeg", "-y",
         "-i", f"{carpeta}/video_mudo.mp4",
         "-i", audio_para_video,
-        "-i", logo_path,
+        "-loop", "1", "-i", logo_path,
         "-filter_complex",
+        "[0:v]format=yuv420p[base];"
         "[2:v]scale=140:-1,format=rgba,colorchannelmixer=aa=0.75[logo];"
-        "[0:v][logo]overlay=x=W-w-40:y=40[vfinal]",
+        "[base][logo]overlay=x=W-w-40:y=40:shortest=1[vfinal]",
         "-map", "[vfinal]", "-map", "1:a",
         "-c:v", "libx264", "-preset", "fast", "-crf", "21",
-        "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
+        "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-color_range", "tv",
         "-r", "30",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
         "-movflags", "+faststart", "-shortest",
@@ -388,7 +390,7 @@ else:
         "-i", f"{carpeta}/video_mudo.mp4",
         "-i", audio_para_video,
         "-c:v", "libx264", "-preset", "fast", "-crf", "21",
-        "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
+        "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-color_range", "tv",
         "-r", "30",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
         "-movflags", "+faststart", "-shortest",
