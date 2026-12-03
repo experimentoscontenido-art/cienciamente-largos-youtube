@@ -27,6 +27,13 @@ PRONUNCIACIONES = {
     "Wi-Fi": "guai fai",
     "WiFi": "guai fai",
     "CienciaMente": "Ciencia Mente",
+    "UTC": "hora universal",
+    "GMT": "hora del meridiano",
+    "NASA": "Nasa",
+    "ESA": "Esa",
+    "SpaceX": "Espéis Ex",
+    "Apollo": "Apolo",
+    "Saturn": "Saturno",
     "ADN": "a de ene",
     "ARN": "a erre ene",
     "VIH": "ve i hache",
@@ -38,19 +45,18 @@ PRONUNCIACIONES = {
     "UV": "ultravioleta",
 }
 
+ROMANOS = {
+    "I": "uno", "II": "dos", "III": "tres", "IV": "cuatro", "V": "cinco",
+    "VI": "seis", "VII": "siete", "VIII": "ocho", "IX": "nueve", "X": "diez",
+    "XI": "once", "XII": "doce", "XIII": "trece", "XIV": "catorce", "XV": "quince",
+    "XVI": "dieciséis", "XVII": "diecisiete", "XVIII": "dieciocho", "XIX": "diecinueve",
+    "XX": "veinte", "XXI": "veintiuno",
+}
+
 TILDES_ARCAICAS = {
-    "éste": "este",
-    "ésta": "esta",
-    "éstos": "estos",
-    "éstas": "estas",
-    "ése": "ese",
-    "ésa": "esa",
-    "ésos": "esos",
-    "ésas": "esas",
-    "aquél": "aquel",
-    "aquélla": "aquella",
-    "aquéllos": "aquellos",
-    "aquéllas": "aquellas",
+    "éste": "este", "ésta": "esta", "éstos": "estos", "éstas": "estas",
+    "ése": "ese", "ésa": "esa", "ésos": "esos", "ésas": "esas",
+    "aquél": "aquel", "aquélla": "aquella", "aquéllos": "aquellos", "aquéllas": "aquellas",
     "sólo": "solo",
 }
 
@@ -147,6 +153,18 @@ def _apocopar_uno(texto):
     return texto
 
 
+def _femenino_uno(texto):
+    if texto == "uno":
+        return "una"
+    if texto.endswith(" veintiuno"):
+        return texto[:-9] + " veintiuna"
+    if texto == "veintiuno":
+        return "veintiuna"
+    if texto.endswith(" uno"):
+        return texto[:-3] + "una"
+    return texto
+
+
 def entero_a_palabras(n):
     if n == 0:
         return "cero"
@@ -201,24 +219,97 @@ def _convertir_numero(m):
     return s
 
 
+def _reemplazar_medios_digitos(m):
+    ent = int(m.group(1))
+    unidad = m.group(2).lower()
+    femeninas = {
+        "horas": ("hora", "horas", "media"),
+        "hora": ("hora", "horas", "media"),
+        "toneladas": ("tonelada", "toneladas", "media"),
+        "tonelada": ("tonelada", "toneladas", "media"),
+    }
+    masculinas = {
+        "kilos": ("kilo", "kilos", "medio"),
+        "kilogramos": ("kilo", "kilos", "medio"),
+        "kg": ("kilo", "kilos", "medio"),
+        "kilómetros": ("kilómetro", "kilómetros", "medio"),
+        "kilometros": ("kilómetro", "kilómetros", "medio"),
+        "km": ("kilómetro", "kilómetros", "medio"),
+        "metros": ("metro", "metros", "medio"),
+        "años": ("año", "años", "medio"),
+        "días": ("día", "días", "medio"),
+        "minutos": ("minuto", "minutos", "medio"),
+        "millones": ("millón", "millones", "medio"),
+    }
+    pal = entero_a_palabras(ent)
+    if unidad in femeninas:
+        sing, plur, med = femeninas[unidad]
+        pal = _femenino_uno(pal)
+        u_txt = sing if ent == 1 else plur
+        return f"{pal} {u_txt} y {med}"
+    sing, plur, med = masculinas[unidad]
+    pal = _apocopar_uno(pal)
+    u_txt = sing if ent == 1 else plur
+    return f"{pal} {u_txt} y {med}"
+
+
 def normalizar_para_voz(texto):
-    # Limpiar simbolos raros (guiones no separables, circunflejos)
     texto = texto.replace("\u2011", "-").replace("^", "")
 
+    # Corregir tildes arcaicas
     for mala, buena in TILDES_ARCAICAS.items():
         texto = re.sub(r"(?<!\w)" + re.escape(mala) + r"(?!\w)", buena, texto)
         texto = re.sub(r"(?<!\w)" + re.escape(mala.capitalize()) + r"(?!\w)", buena.capitalize(), texto)
 
+    # Numeros romanos despues de palabras clave (Saturn V -> Saturn cinco -> Saturno cinco)
+    palabras_romanos = (
+        "Saturno|Saturn|Apolo|Apollo|Siglo|siglo|Capítulo|Capitulo|capítulo|capitulo|"
+        "Fase|fase|Etapa|etapa|Tipo|tipo|Nivel|nivel|Clase|clase|Grado|grado|"
+        "Luna|Vostok|Soyuz|Ranger|Surveyor|Pioneer|Voyager|Mariner|Viking|"
+        "Enrique|Carlos|Luis|Felipe|Jorge|Eduardo|Alejandro|Ramsés|Pío|Benedicto"
+    )
+    romanos_keys = "|".join(sorted(ROMANOS.keys(), key=len, reverse=True))
+    texto = re.sub(
+        rf"\b({palabras_romanos})\s+({romanos_keys})\b",
+        lambda m: f"{m.group(1)} {ROMANOS[m.group(2)]}",
+        texto,
+    )
+
+    # Miles separados por espacio: "2 950 000" -> "2950000"
     texto = re.sub(
         r"(?<![\d.,])\d{1,3}(?:[" + ESPACIOS_MILES + r"]\d{3})+(?!\d)",
         lambda m: re.sub("[" + ESPACIOS_MILES + "]", "", m.group(0)),
         texto,
     )
 
+    # Medios naturales con digitos: "21.5 kg" -> "veintiún kilos y medio"
+    texto = re.sub(
+        r"\b(\d+)[.,]5\s*(kilos|kilogramos|kg|horas|hora|toneladas|tonelada|kilómetros|kilometros|km|metros|años|días|minutos|millones)\b",
+        _reemplazar_medios_digitos,
+        texto,
+        flags=re.IGNORECASE,
+    )
+
+    # Medios ya escritos como "veintiún punto cinco kilogramos" o "dos punto cinco horas"
+    texto = re.sub(
+        r"\b(veintiuna|veintiún|veintiuno|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta)\s+(?:punto|coma)\s+cinco\s+(kilogramos|kilos|kilómetros|kilometros|metros|años|días|minutos|millones)\b",
+        lambda m: f"{'un' if m.group(1).lower() in ('uno', 'una') else ('veintiún' if m.group(1).lower().startswith('veintiun') else m.group(1))} {'kilos' if 'kilo' in m.group(2).lower() and 'metro' not in m.group(2).lower() else m.group(2).lower()} y medio",
+        texto,
+        flags=re.IGNORECASE,
+    )
+    texto = re.sub(
+        r"\b(veintiuna|veintiún|veintiuno|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta)\s+(?:punto|coma)\s+cinco\s+(horas|toneladas)\b",
+        lambda m: f"{'una' if m.group(1).lower() in ('uno', 'una') else ('veintiuna' if m.group(1).lower().startswith('veintiun') else m.group(1))} {m.group(2).lower()} y media",
+        texto,
+        flags=re.IGNORECASE,
+    )
+
+    # Unidades exactas
     for simbolo, lectura in UNIDADES_EXACTAS.items():
         texto = re.sub(r"(\d)\s*" + re.escape(simbolo) + r"(?!\w)", r"\1" + lectura, texto)
         texto = re.sub(r"(?<!\w)" + re.escape(simbolo) + r"(?!\w)", lectura.strip(), texto)
 
+    # Unidades cortas tras numero
     def _reemplazar_unidad_num(m):
         num = m.group(1)
         u = m.group(2)
@@ -275,7 +366,7 @@ async def procesar_todas(carpeta):
     for i, escena in enumerate(escenas):
         archivo_salida = f"{carpeta}/escena_{i}.mp3"
         texto_voz = normalizar_para_voz(escena["texto"])
-        print(f"[{i+1}/{len(escenas)}] {texto_voz[:80]}...")
+        print(f"[{i+1}/{len(escenas)}] {texto_voz[:90]}...")
         await generar_uno(texto_voz, archivo_salida)
         await asyncio.sleep(0.45)
 
