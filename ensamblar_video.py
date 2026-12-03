@@ -60,7 +60,7 @@ def validar_video(ruta):
         return False
     try:
         streams = json.loads(resultado.stdout).get("streams", [])
-        return len(streams) > 0 and (duracion_media(ruta) or 0) > 0.3
+        return len(streams) > 0 and (duracion_media(ruta) or 0) > 0.5
     except Exception:
         return False
 
@@ -90,6 +90,28 @@ def descargar_archivo(url, destino):
         return False
 
 
+def obtener_imagen_respaldo(i, escena):
+    ruta_img = f"{carpeta}/medio_{i}.jpg"
+    if os.path.exists(f"{carpeta}/escena_{i}.jpg") and validar_imagen(f"{carpeta}/escena_{i}.jpg"):
+        return f"{carpeta}/escena_{i}.jpg"
+
+    prompt = escena.get("prompt_imagen") or "scientific documentary scene, dramatic cinematic lighting, ultra detailed, no text, no logos"
+    url_poll = (
+        "https://image.pollinations.ai/prompt/"
+        + urllib.parse.quote(prompt)
+        + f"?width=1280&height=720&nologo=true&seed={1000 + i}"
+    )
+    for _ in range(2):
+        if descargar_archivo(url_poll, ruta_img) and validar_imagen(ruta_img):
+            return ruta_img
+
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=#0b132b:s=1920x1080:d=1",
+        "-frames:v", "1", ruta_img
+    ], check=True)
+    return ruta_img
+
+
 def preparar_medio_escena(i, escena):
     ruta_vid = f"{carpeta}/medio_{i}.mp4"
     ruta_img = f"{carpeta}/medio_{i}.jpg"
@@ -110,21 +132,81 @@ def preparar_medio_escena(i, escena):
                 return "image", ruta_img
             print(f"Escena {i}: fallo imagen, intentando respaldo...")
 
-    prompt = escena.get("prompt_imagen") or "scientific documentary scene, dramatic cinematic lighting, ultra detailed, no text, no logos"
-    url_poll = (
-        "https://image.pollinations.ai/prompt/"
-        + urllib.parse.quote(prompt)
-        + f"?width=1280&height=720&nologo=true&seed={1000 + i}"
-    )
-    for _ in range(2):
-        if descargar_archivo(url_poll, ruta_img) and validar_imagen(ruta_img):
-            return "image", ruta_img
+    return "image", obtener_imagen_respaldo(i, escena)
 
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=#0b132b:s=1920x1080:d=1",
-        "-frames:v", "1", ruta_img
-    ], check=True)
-    return "image", ruta_img
+
+def renderizar_imagen_clip(i, ruta_medio, dur_clip, clip_out):
+    w, h = dimensiones_imagen(ruta_medio)
+    frames = math.ceil(dur_clip * 30) + 5
+    if i % 2 == 0:
+        zp = f"zoompan=z='min(zoom+0.0011,1.15)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+    else:
+        zp = f"zoompan=z='if(lte(zoom,1.0005),1.15,max(1.001,zoom-0.0011))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+
+    if (w / max(h, 1)) < 0.90:
+        filtro_img = (
+            f"[0:v]split=2[a][b];"
+            f"[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=25:5,eq=brightness=-0.12[bg];"
+            f"[b]scale=1920:980:force_original_aspect_ratio=decrease[fg];"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,{zp},format=yuv420p"
+        )
+        subprocess.run([
+            "ffmpeg", "-y", "-i", ruta_medio,
+            "-filter_complex", filtro_img,
+            "-an", "-t", f"{dur_clip:.3f}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            clip_out
+        ], check=True)
+    else:
+        subprocess.run([
+            "ffmpeg", "-y", "-i", ruta_medio,
+            "-vf", (
+                "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
+                f"{zp},format=yuv420p"
+            ),
+            "-an", "-t", f"{dur_clip:.3f}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            clip_out
+        ], check=True)
+
+
+def renderizar_video_sin_negro(i, ruta_medio, dur_clip, clip_out, escena):
+    dur_vid = duracion_media(ruta_medio) or 0.0
+
+    # Si es video largo (>35s), saltar posibles intros en negro
+    if dur_vid > 180:
+        seeks = [30.0, 95.0, 220.0]
+    elif dur_vid > 35:
+        seeks = [15.0, 24.0, 0.0]
+    else:
+        seeks = [0.0]
+
+    for seek in seeks:
+        if dur_vid >= (seek + dur_clip + 0.5):
+            subprocess.run([
+                "ffmpeg", "-y", "-ss", f"{seek:.2f}", "-i", ruta_medio,
+                "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
+                "-an", "-t", f"{dur_clip:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                clip_out
+            ], check=True)
+        else:
+            subprocess.run([
+                "ffmpeg", "-y", "-stream_loop", "-1", "-i", ruta_medio,
+                "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
+                "-an", "-t", f"{dur_clip:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                clip_out
+            ], check=True)
+
+        # Un clip de varios segundos en negro puro pesa 18-30KB; uno real pesa >85KB
+        if os.path.exists(clip_out) and os.path.getsize(clip_out) >= 85000:
+            return
+        print(f"Escena {i}: clip en seek={seek}s salio en negro ({os.path.getsize(clip_out)} bytes), probando otro punto...")
+
+    print(f"Escena {i}: video salio todo negro, cambiando a imagen de respaldo.")
+    ruta_respaldo = obtener_imagen_respaldo(i, escena)
+    renderizar_imagen_clip(i, ruta_respaldo, dur_clip, clip_out)
 
 
 with open(f"{carpeta}/escenas.json", "r", encoding="utf-8") as f:
@@ -160,47 +242,9 @@ for i in range(n):
     clip_out = f"{carpeta}/clip_{i}.mp4"
 
     if tipo_medio == "video":
-        subprocess.run([
-            "ffmpeg", "-y", "-stream_loop", "-1", "-i", ruta_medio,
-            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=30,format=yuv420p",
-            "-an", "-t", f"{dur_clip:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            clip_out
-        ], check=True)
+        renderizar_video_sin_negro(i, ruta_medio, dur_clip, clip_out, escenas[i])
     else:
-        w, h = dimensiones_imagen(ruta_medio)
-        frames = math.ceil(dur_clip * 30) + 5
-        if i % 2 == 0:
-            zp = f"zoompan=z='min(zoom+0.0011,1.15)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
-        else:
-            zp = f"zoompan=z='if(lte(zoom,1.0005),1.15,max(1.001,zoom-0.0011))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
-
-        if (w / max(h, 1)) < 0.90:
-            # Foto vertical (ej. retrato o fosil en Wikipedia): fondo desenfocado estilo documental
-            filtro_img = (
-                f"[0:v]split=2[a][b];"
-                f"[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=25:5,eq=brightness=-0.12[bg];"
-                f"[b]scale=1920:980:force_original_aspect_ratio=decrease[fg];"
-                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,{zp},format=yuv420p"
-            )
-            subprocess.run([
-                "ffmpeg", "-y", "-i", ruta_medio,
-                "-filter_complex", filtro_img,
-                "-an", "-t", f"{dur_clip:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                clip_out
-            ], check=True)
-        else:
-            subprocess.run([
-                "ffmpeg", "-y", "-i", ruta_medio,
-                "-vf", (
-                    "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
-                    f"{zp},format=yuv420p"
-                ),
-                "-an", "-t", f"{dur_clip:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                clip_out
-            ], check=True)
+        renderizar_imagen_clip(i, ruta_medio, dur_clip, clip_out)
 
     clips.append(clip_out)
 
