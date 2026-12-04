@@ -18,9 +18,8 @@ TRANS_CAPITULOS = ["fadeblack", "smoothleft", "smoothright", "wiperight"]
 TRANS_CAPITULO_ELEGIDA = random.choice(TRANS_CAPITULOS)
 DUR_TRANS_CAPITULO = 0.45
 
-HEADERS_DESCARGA = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-}
+UA_WIKI = "CienciaMenteBot/1.0 (https://github.com/experimentoscontenido-art/cienciamente-largos-youtube)"
+UA_WEB = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 
 
 def duracion_media(ruta):
@@ -81,7 +80,8 @@ def validar_imagen(ruta):
 
 def descargar_archivo(url, destino):
     try:
-        with requests.get(url, headers=HEADERS_DESCARGA, stream=True, timeout=60) as r:
+        ua = UA_WIKI if ("wikimedia.org" in url or "wikipedia.org" in url) else UA_WEB
+        with requests.get(url, headers={"User-Agent": ua}, stream=True, timeout=60) as r:
             r.raise_for_status()
             with open(destino, "wb") as f:
                 for chunk in r.iter_content(chunk_size=65536):
