@@ -10,6 +10,7 @@ on:
 jobs:
   producir:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -43,11 +44,13 @@ jobs:
       - name: Generar todos los audios TTS
         env:
           CARPETA: ${{ github.event.client_payload.id_ejecucion }}
+          PYTHONUNBUFFERED: "1"
         run: python3 generar_audios.py "$CARPETA"
 
       - name: Descargar medios y ensamblar video 16:9
         env:
           CARPETA: ${{ github.event.client_payload.id_ejecucion }}
+          PYTHONUNBUFFERED: "1"
         run: python3 ensamblar_video.py "$CARPETA"
 
       - name: Publicar video_final.mp4 en Release temporal
