@@ -256,12 +256,10 @@ def _reemplazar_medios_digitos(m):
 def normalizar_para_voz(texto):
     texto = texto.replace("\u2011", "-").replace("^", "")
 
-    # Corregir tildes arcaicas
     for mala, buena in TILDES_ARCAICAS.items():
         texto = re.sub(r"(?<!\w)" + re.escape(mala) + r"(?!\w)", buena, texto)
         texto = re.sub(r"(?<!\w)" + re.escape(mala.capitalize()) + r"(?!\w)", buena.capitalize(), texto)
 
-    # Numeros romanos despues de palabras clave (Saturn V -> Saturn cinco -> Saturno cinco)
     palabras_romanos = (
         "Saturno|Saturn|Apolo|Apollo|Siglo|siglo|Capítulo|Capitulo|capítulo|capitulo|"
         "Fase|fase|Etapa|etapa|Tipo|tipo|Nivel|nivel|Clase|clase|Grado|grado|"
@@ -275,14 +273,12 @@ def normalizar_para_voz(texto):
         texto,
     )
 
-    # Miles separados por espacio: "2 950 000" -> "2950000"
     texto = re.sub(
         r"(?<![\d.,])\d{1,3}(?:[" + ESPACIOS_MILES + r"]\d{3})+(?!\d)",
         lambda m: re.sub("[" + ESPACIOS_MILES + "]", "", m.group(0)),
         texto,
     )
 
-    # Medios naturales con digitos: "21.5 kg" -> "veintiún kilos y medio"
     texto = re.sub(
         r"\b(\d+)[.,]5\s*(kilos|kilogramos|kg|horas|hora|toneladas|tonelada|kilómetros|kilometros|km|metros|años|días|minutos|millones)\b",
         _reemplazar_medios_digitos,
@@ -290,7 +286,6 @@ def normalizar_para_voz(texto):
         flags=re.IGNORECASE,
     )
 
-    # Medios ya escritos como "veintiún punto cinco kilogramos" o "dos punto cinco horas"
     texto = re.sub(
         r"\b(veintiuna|veintiún|veintiuno|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta)\s+(?:punto|coma)\s+cinco\s+(kilogramos|kilos|kilómetros|kilometros|metros|años|días|minutos|millones)\b",
         lambda m: f"{'un' if m.group(1).lower() in ('uno', 'una') else ('veintiún' if m.group(1).lower().startswith('veintiun') else m.group(1))} {'kilos' if 'kilo' in m.group(2).lower() and 'metro' not in m.group(2).lower() else m.group(2).lower()} y medio",
@@ -304,12 +299,10 @@ def normalizar_para_voz(texto):
         flags=re.IGNORECASE,
     )
 
-    # Unidades exactas
     for simbolo, lectura in UNIDADES_EXACTAS.items():
         texto = re.sub(r"(\d)\s*" + re.escape(simbolo) + r"(?!\w)", r"\1" + lectura, texto)
         texto = re.sub(r"(?<!\w)" + re.escape(simbolo) + r"(?!\w)", lectura.strip(), texto)
 
-    # Unidades cortas tras numero
     def _reemplazar_unidad_num(m):
         num = m.group(1)
         u = m.group(2)
@@ -344,16 +337,16 @@ async def generar_uno(texto, archivo_salida):
     for intento in range(1, MAX_INTENTOS + 1):
         try:
             communicate = edge_tts.Communicate(texto, VOZ, rate=RITMO)
-            await communicate.save(archivo_salida)
+            await asyncio.wait_for(communicate.save(archivo_salida), timeout=25)
             if os.path.exists(archivo_salida) and os.path.getsize(archivo_salida) > 0:
                 return
             raise RuntimeError("El archivo de audio quedo vacio")
         except Exception as e:
             ultimo_error = e
-            print(f"Intento {intento}/{MAX_INTENTOS} fallo en {archivo_salida}: {e}")
+            print(f"Intento {intento}/{MAX_INTENTOS} fallo en {archivo_salida}: {type(e).__name__}: {e}", flush=True)
             borrar_archivo_parcial(archivo_salida)
             if intento < MAX_INTENTOS:
-                espera = min(60, 5 * 2 ** (intento - 1)) + random.uniform(0, 5)
+                espera = min(30, 3 * 2 ** (intento - 1)) + random.uniform(0, 3)
                 await asyncio.sleep(espera)
     raise ultimo_error
 
@@ -362,15 +355,15 @@ async def procesar_todas(carpeta):
     with open(f"{carpeta}/escenas.json", "r", encoding="utf-8") as f:
         escenas = json.load(f)
 
-    print(f"Generando audios para {len(escenas)} escenas...")
+    print(f"Generando audios para {len(escenas)} escenas...", flush=True)
     for i, escena in enumerate(escenas):
         archivo_salida = f"{carpeta}/escena_{i}.mp3"
         texto_voz = normalizar_para_voz(escena["texto"])
-        print(f"[{i+1}/{len(escenas)}] {texto_voz[:90]}...")
+        print(f"[{i+1}/{len(escenas)}] {texto_voz[:90]}...", flush=True)
         await generar_uno(texto_voz, archivo_salida)
         await asyncio.sleep(0.45)
 
-    print("Todos los audios generados correctamente.")
+    print("Todos los audios generados correctamente.", flush=True)
 
 
 if __name__ == "__main__":
