@@ -89,8 +89,17 @@ def descargar_archivo(url, destino):
                         f.write(chunk)
         return os.path.exists(destino) and os.path.getsize(destino) > 1000
     except Exception as e:
-        print(f"Error descargando {url}: {e}")
+        print(f"Error descargando {url}: {e}", flush=True)
         return False
+
+
+def extension_imagen_desde_url(url):
+    lower = (url or "").split("?")[0].lower()
+    if lower.endswith(".png"):
+        return ".png"
+    if lower.endswith(".webp"):
+        return ".webp"
+    return ".jpg"
 
 
 def obtener_imagen_respaldo(i, escena):
@@ -117,23 +126,23 @@ def obtener_imagen_respaldo(i, escena):
 
 def preparar_medio_escena(i, escena):
     ruta_vid = f"{carpeta}/medio_{i}.mp4"
-    ruta_img = f"{carpeta}/medio_{i}.img"
+    url = escena.get("url_medio", "")
+    ruta_img = f"{carpeta}/medio_{i}{extension_imagen_desde_url(url)}"
 
     if os.path.exists(f"{carpeta}/escena_{i}.jpg") and validar_imagen(f"{carpeta}/escena_{i}.jpg"):
         return "image", f"{carpeta}/escena_{i}.jpg"
 
     tipo = escena.get("tipo_medio", "image")
-    url = escena.get("url_medio", "")
 
     if url:
         if tipo == "video":
             if descargar_archivo(url, ruta_vid) and validar_video(ruta_vid):
                 return "video", ruta_vid
-            print(f"Escena {i}: fallo video, intentando respaldo...")
+            print(f"Escena {i}: fallo video, intentando respaldo...", flush=True)
         else:
             if descargar_archivo(url, ruta_img) and validar_imagen(ruta_img):
                 return "image", ruta_img
-            print(f"Escena {i}: fallo imagen, intentando respaldo...")
+            print(f"Escena {i}: fallo imagen, intentando respaldo...", flush=True)
 
     return "image", obtener_imagen_respaldo(i, escena)
 
@@ -203,9 +212,9 @@ def renderizar_video_sin_negro(i, ruta_medio, dur_clip, clip_out, escena):
 
         if os.path.exists(clip_out) and os.path.getsize(clip_out) >= 85000:
             return
-        print(f"Escena {i}: clip en seek={seek}s salio en negro ({os.path.getsize(clip_out)} bytes), probando otro punto...")
+        print(f"Escena {i}: clip en seek={seek}s salio en negro ({os.path.getsize(clip_out)} bytes), probando otro punto...", flush=True)
 
-    print(f"Escena {i}: video salio todo negro, cambiando a imagen de respaldo.")
+    print(f"Escena {i}: video salio todo negro, cambiando a imagen de respaldo.", flush=True)
     ruta_respaldo = obtener_imagen_respaldo(i, escena)
     renderizar_imagen_clip(i, ruta_respaldo, dur_clip, clip_out)
 
@@ -214,7 +223,7 @@ with open(f"{carpeta}/escenas.json", "r", encoding="utf-8") as f:
     escenas = json.load(f)
 
 n = len(escenas)
-print(f"Total de escenas: {n} | Transicion de capitulo: {TRANS_CAPITULO_ELEGIDA}")
+print(f"Total de escenas: {n} | Transicion de capitulo: {TRANS_CAPITULO_ELEGIDA}", flush=True)
 
 duraciones = []
 for i in range(n):
@@ -222,7 +231,7 @@ for i in range(n):
     if not dur:
         raise RuntimeError(f"No se pudo leer duracion de escena_{i}.mp3")
     duraciones.append(dur)
-    print(f"Escena {i}: {dur:.2f}s | cap={escenas[i].get('es_nuevo_capitulo', False)} | {escenas[i].get('tipo_medio')}")
+    print(f"Escena {i}: {dur:.2f}s | cap={escenas[i].get('es_nuevo_capitulo', False)} | {escenas[i].get('tipo_medio')}", flush=True)
 
 trans_saliente = []
 for i in range(n - 1):
@@ -312,7 +321,7 @@ duracion_total = sum(duraciones)
 musicas = sorted(glob.glob("assets/music/*.mp3"))
 if musicas:
     musica_elegida = random.choice(musicas)
-    print(f"Musica elegida: {musica_elegida}")
+    print(f"Musica elegida: {musica_elegida}", flush=True)
     fade_inicio = max(0, duracion_total - 3.0)
     subprocess.run([
         "ffmpeg", "-y",
@@ -339,7 +348,7 @@ for i in range(n):
 efectos = sorted(glob.glob("assets/efectos/*.mp3"))
 if efectos and puntos_capitulos:
     efecto_elegido = random.choice(efectos)
-    print(f"Efecto de capitulo elegido: {efecto_elegido} en {len(puntos_capitulos)} puntos")
+    print(f"Efecto de capitulo elegido: {efecto_elegido} en {len(puntos_capitulos)} puntos", flush=True)
     inputs_ef = []
     for _ in puntos_capitulos:
         inputs_ef += ["-i", efecto_elegido]
@@ -397,4 +406,4 @@ else:
         f"{carpeta}/video_final.mp4"
     ], check=True)
 
-print("Video final largo generado correctamente.")
+print("Video final largo generado correctamente.", flush=True)
