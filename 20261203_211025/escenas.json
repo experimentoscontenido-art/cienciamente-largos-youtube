@@ -1,0 +1,402 @@
+[
+  {
+    "texto": "La cognición es la facultad de procesar información a partir de la percepción, la experiencia y las características subjetivas de la mente humana con ayuda de los sentidos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/10/27/385369_medium.mp4",
+    "prompt_imagen": "A modern neuroscience laboratory with scientists observing brainwave monitors and colorful data visualizations on screens, soft ambient lighting, close-up of EEG caps and neural graphs, 16:9 cinematic view, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria humana es un sistema complejo que permite codificar, almacenar y recuperar información, y puede crear recuerdos falsos mediante procesos de la mente.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/5219/5417405942_813cc52c15_b.jpg",
+    "prompt_imagen": "A psychologist's office with a subject seated, thought bubbles showing fragmented memories merging and fading, subtle visual distortion to suggest false recollection, warm tones, 16:9 cinematic composition, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El pensamiento humano es la base de la mente que guarda datos de los sentidos y los recuerdos para poder entender el mundo con ayuda de la experiencia.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2018/09/24/18399-291585366_medium.mp4",
+    "prompt_imagen": "A stylized 3D rendering of a human brain with glowing neural pathways, icons of senses (eye, ear, hand) feeding into the network, soft focus, cinematic 16:9, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La mente humana engaña a su propio recuerdo creando recuerdos falsos y alterando la información almacenada con facilidad mediante la codificación de los hechos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/7380/10108539544_0aff384316_b.jpg",
+    "prompt_imagen": "A laboratory table with a vintage diary, a hand turning pages while ghostly images of altered scenes appear above, subtle glitch effect to convey memory distortion, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La cognición se estudia desde la antigüedad cuando los pensadores observaron la memoria, la percepción y las imágenes mentales en busca de leyes.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://pixabay.com/get/g4b2a7544b00f9b0a762a50ef366f46b4e133a5ad81d4a42571af20c64f769ba5b55469d5ecde663660f10788d63d69c15f36f3a7166ec05b512253b6d22a7fd3_1280.jpg",
+    "prompt_imagen": "A dimly lit ancient library with marble statues of philosophers, scrolls and early scientific instruments, dust motes in sunlight, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "En el siglo de las luces los pensadores sentaron las bases de los modelos modernos de la mente describiendo cómo las ideas se adquieren, recuerdan y manipulan.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/3134/3190262311_f262bdd83f_b.jpg",
+    "prompt_imagen": "An 18th‑century study room with candlelight, wooden desk covered with quill pens, open books on mind and perception, a globe in the background, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La definición contemporánea de la memoria es la facultad que permite codificar, almacenar y recuperar información de la mente y del cerebro.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2021/05/16/74254-551669383_medium.mp4",
+    "prompt_imagen": "A bright modern neuroscience lab with researchers using fMRI scanners, holographic brain models, and data screens, sleek equipment, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria se compone de componentes sensoriales de corto plazo y de largo plazo que trabajan juntos para guardar y recuperar los hechos.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/04/10/35590-407701452_medium.mp4",
+    "prompt_imagen": "A detailed anatomical illustration of the brain highlighting the prefrontal cortex and hippocampus, arrows indicating short‑term and long‑term pathways, muted colors, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La mente humana no es un procesador perfecto sino un sistema que puede fallar al recordar y al crear recuerdos con errores.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://pixabay.com/get/gf7fa75b09f58c4dd90cc19848ce4b08f129cff4c9adca901504f0ddeba207c56530510194bf9fa1f27aec3652585d8a45d358cd8b94a6aecd63c3a200bcd55e8_1280.jpg",
+    "prompt_imagen": "A close‑up of a brain model with digital glitch effects overlaying certain regions, symbolizing imperfect recall, cool blue palette, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Este capítulo introduce el tema central de la memoria humana y sus límites para entender cómo la mente engaña a su propio recuerdo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/5/59/BBS_-_The_Documentary_intro.jpg",
+    "prompt_imagen": "A sleek documentary studio with a large screen displaying swirling neural patterns, a presenter standing beside a futuristic console, dramatic lighting, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria sensorial retiene información de los sentidos por menos de un segundo y decae muy rápido en cientos de milisegundos.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Estructura y componentes de la memoria",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/04/11/271523_medium.mp4",
+    "prompt_imagen": "A rapid sequence of bright visual flashes fading within a fraction of a second, overlaid on a human eye silhouette, high‑contrast colors, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria sensorial tiene tipos icónicos para lo visual, ecoicos para lo auditivo y hápticos para lo táctil según la modalidad del estímulo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Three overlapping panels showing visual icons, sound waves, and tactile patterns, each labeled with iconic, echoic, and haptic, soft gradient background, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria a corto plazo permite la retención de varios segundos a un minuto sin necesidad de repetición de la información.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2019/09/01/26452-358778857_medium.mp4",
+    "prompt_imagen": "A digital timer counting down from 60 seconds beside a brain silhouette, subtle animation of information flowing into the mind, muted tones, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria de trabajo es un proceso activo que manipula la información para realizar tareas mentales complejas y flexibles.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/4/41/Schizophrenia_fMRI_working_memory.jpg",
+    "prompt_imagen": "A futuristic holographic workspace where floating data blocks are being rearranged by invisible hands, representing active manipulation of information, neon accents, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "George Miller estableció el número mágico de siete más dos ítems, pero estudios posteriores sugieren cuatro o cinco ítems.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/7167/6451531647_1257a256ca_b.jpg",
+    "prompt_imagen": "A black‑and‑white portrait of George Miller standing at a vintage lecture podium, a chalkboard behind him displaying the number 7±2, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El proceso de agrupamiento aumenta la capacidad de la memoria a corto plazo al agrupar información en bloques significativos para recordar mejor.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2023/04/15/159028-818026299_medium.mp4",
+    "prompt_imagen": "A group of students clustering flashcards into colored groups on a table, each group forming a clear pattern, warm lighting, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria a largo plazo almacena información de forma semántica y episódica y permite recuperar datos de manera declarativa y no declarativa.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/04/20/273057_medium.mp4",
+    "prompt_imagen": "An expansive library of glowing memory files floating in a dark space, each file labeled with semantic or episodic icons, ethereal atmosphere, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria declarativa explícita incluye la semántica, el significado y la episódica: qué, cuándo y dónde de un evento.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A polished wooden shelf filled with books and photo albums, each representing semantic knowledge and episodic events, soft focus, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria no declarativa implícita abarca la procedimental y el primado que operan sin conciencia y sin necesidad de repetición.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/05/03/276476_medium.mp4",
+    "prompt_imagen": "A pair of hands playing a piano effortlessly, musical notes flowing without conscious thought, background blurred to emphasize automatic skill, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La estructura de la memoria muestra que cada componente tiene sus tiempos, sus capacidades y sus límites para almacenar y recuperar.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/06/21/359786_medium.mp4",
+    "prompt_imagen": "A layered schematic of the brain showing sensory, short‑term, and long‑term memory modules with arrows indicating flow and capacity limits, cool technical style, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El proceso de codificación ocurre cuando la información entra en la mente y se transforma en una señal para almacenar.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Cómo funciona la memoria paso a paso",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A close‑up of neurons firing as bright particles enter a synapse, transforming into a luminous code string, high contrast, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La codificación profunda centrada en el significado produce trazas más robustas que la codificación superficial basada en la forma.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2017/08/17/11423-230268475_medium.mp4",
+    "prompt_imagen": "A researcher examining a 3D brain model where deep regions glow brighter than surface areas, indicating meaningful encoding, laboratory lighting, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La consolidación es el proceso que mueve la información del corto plazo al largo plazo, dependiendo del hipocampo y de la repetición.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "An artistic rendering of the hippocampus with streams of light flowing from it into a larger storage vault, symbolizing transfer to long‑term memory, muted blues, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La recuperación es el acto de traer información a la mente desde el almacenamiento y puede ser facilitada por pistas del contexto.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/5094/5585323760_34dbfd0154_b.jpg",
+    "prompt_imagen": "A brain silhouette with a spotlight illuminating a specific region, a faint holographic image of a past event emerging, gentle glow, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La especificidad de codificación muestra que coincidir pistas de codificación y recuperación mejora el recuerdo de un dato.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "Two matching puzzle pieces labeled 'encoding' and 'retrieval' fitting together, with a background of contextual clues like a coffee cup and a book, soft lighting, 16:9 cinematic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La dependencia del contexto facilita el recuerdo cuando el contexto de la recuperación es similar al de la codificación.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2025/03/13/264405_medium.mp4",
+    "prompt_imagen": "A cozy study room with bookshelves and a vintage desk, a person sitting and recalling a memory, the surrounding environment matching the original study setting, soft warm lighting, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El paso a paso de la memoria implica percibir, atender, codificar, almacenar, consolidar, recuperar y olvidar con el tiempo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/08/01/4122-177145595_medium.mp4",
+    "prompt_imagen": "A stylized 3D animation of a human brain highlighting the stages of memory: perception, attention, encoding, storage, consolidation, retrieval, and forgetting, each stage glowing in sequence, dark background, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La atención insuficiente durante la exposición a un estímulo debilita la codificación y reduce la probabilidad de recuerdo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/07/26/366542_medium.mp4",
+    "prompt_imagen": "A modern classroom where a student looks distracted while a teacher writes on the board, the student's mind shown as a blurred overlay, indicating weak encoding, natural lighting, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El dolor afecta la codificación y puede alterar la memoria al influir en la atención y en la capacidad de recordar.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/07/25/3996-176277713_medium.mp4",
+    "prompt_imagen": "A hospital room with a patient clutching their side in pain, a faint overlay of a memory fragment fading, medical equipment visible, soft ambient light, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria funciona mejor cuando hay una codificación profunda, una recuperación activa y un contexto adecuado.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2022/08/24/128972-742902053_medium.mp4",
+    "prompt_imagen": "A close-up of a hand writing notes on a desk, surrounded by books and a glowing aura representing deep encoding, the background shows a calm study environment, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los primeros estudios de la memoria abordaron la posición serial y su efecto en la retención de la información.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Historia y hitos previos",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/8114/8711692307_8a42e96a9d_b.jpg",
+    "prompt_imagen": "An early 20th‑century psychology laboratory with wooden tables, a researcher presenting a list of items on cards, participants recalling them, sepia tones evoke the era, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Conrad reveló que la memoria de letras se codifica acústicamente y que los sonidos similares dificultan el recuerdo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A vintage laboratory scene from the mid‑1900s with a scientist named Conrad conducting acoustic memory experiments, sound waves visualized around letters, period‑accurate equipment, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Baddeley demostró que la memoria a largo plazo se organiza semánticamente y que palabras con significados parecidos fallan después de un tiempo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Alan_Baddeley.jpg",
+    "prompt_imagen": "A 1970s office where Alan Baddeley stands beside a whiteboard illustrating semantic networks, stacks of books and brain models around, authentic period details, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Ebbinghaus diseñó experimentos con más de dos mil sílabas sin sentido para estudiar la capacidad de la memoria humana.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/1/18/Grab_Hermann_Ebbinghaus.jpg",
+    "prompt_imagen": "A 19th‑century study with Hermann Ebbinghaus at a wooden desk, piles of paper containing strange syllables, a candle casting soft light, historical accuracy, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Ebbinghaus descubrió la curva de aprendizaje y la curva de olvido, demostrando que el tiempo afecta la retención.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Hermann_Ebbinghaus_blue_plaque.jpg",
+    "prompt_imagen": "An illustration of Hermann Ebbinghaus pointing to a chalkboard graph showing the learning and forgetting curves, surrounded by bookshelves, period‑appropriate attire, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Mary Whiton Calkins aportó el concepto de efecto de recencia, la tendencia a recordar mejor los últimos elementos de una secuencia.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/6/6c/QTIC_Symposium_Recency_Effect.png",
+    "prompt_imagen": "A early‑20th‑century lecture hall with Mary Whiton Calkins at a podium, a slide displaying the recency effect diagram, attentive audience, vintage clothing, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "William James criticó la introspección y la experimentación con estímulos sin sentido, proponiendo un enfoque basado en la experiencia cotidiana.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/3734/12090911874_a8f6a3ffd8_b.jpg",
+    "prompt_imagen": "A late‑19th‑century study where William James writes at a desk surrounded by everyday objects, emphasizing experience over abstract stimuli, warm lighting, period décor, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "George Sperling demostró con el paradigma de informe parcial que la memoria sensorial tiene una capacidad de aproximadamente doce ítems.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/e/ef/George_Sperling_House_-_Shelby%2C_NC.jpg",
+    "prompt_imagen": "A 1960s laboratory with George Sperling demonstrating the partial‑report paradigm, a grid of letters flashing on a screen, researchers observing, authentic equipment, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Hermann Wundt introdujo la introspección como método para examinar los sentimientos internos y sentó las bases de la psicología.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Wilhelm_Wundt_Gravestone.jpg",
+    "prompt_imagen": "An 1870s laboratory where Wilhelm Wundt guides participants through introspection, a wooden table with notebooks, candlelight, period clothing, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Estos hitos muestran cómo la investigación de la memoria avanzó desde la antigüedad hasta la psicología moderna con descubrimientos clave.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://pixabay.com/get/g0f7829e4d89998df14bf6c3655a3d4ae2a4102541263cf2b778c3879e6fe6b08dcdd6f5af4f5097dfea57a328c58ce5061e4e4df49cf44598c4cc7baacfdbc94_1280.jpg",
+    "prompt_imagen": "A modern museum exhibit showing a chronological wall of memory research milestones, interactive panels, visitors walking, sleek design, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los factores que distorsionan la memoria incluyen el dolor, la atención insuficiente, el daño cerebral y la decadencia natural con el tiempo.",
+    "es_nuevo_capitulo": true,
+    "titulo_capitulo": "Legado y misterios",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/2454/3663454542_5b3b61ba87_b.jpg",
+    "prompt_imagen": "A clinical consultation room where a therapist discusses memory distortion with a patient, charts and brain scans on a screen, calm atmosphere, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "El daño cerebral en áreas como el hipocampo afecta la consolidación y, por lo tanto, el recuerdo de la información.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "",
+    "prompt_imagen": "A modern neuroscience lab with a 3D MRI scan of a damaged hippocampus displayed on a monitor, researchers analyzing data, sleek equipment, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La decadencia natural con el tiempo reduce la capacidad de recordar y hace que los recuerdos se alteren o desaparezcan.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2026/03/21/341513_medium.mp4",
+    "prompt_imagen": "A close‑up of an hourglass with sand slowly falling, symbolizing natural decay of memory over time, soft focus, warm lighting, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria no es un procesador perfecto y su precisión depende de la calidad de la codificación, del almacenamiento y de la recuperación.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2016/11/06/6282-190551027_medium.mp4",
+    "prompt_imagen": "A high‑resolution fMRI brain scan highlighting regions involved in encoding, storage, and retrieval, vibrant colors indicating activity levels, dark background, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "Los errores sistemáticos en la memoria pueden llevar a recuerdos falsos o alterados sin que la mente lo reconozca.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://live.staticflickr.com/4144/5223205717_52e2aaab5f_b.jpg",
+    "prompt_imagen": "A courtroom where a witness testifies, a thought bubble shows a distorted memory scene, the contrast between reality and recollection, dramatic lighting, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La investigación actual reconoce que la memoria a menudo engaña a su propio recuerdo mediante sesgos y omisiones.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2015/08/24/564-137190744_medium.mp4",
+    "prompt_imagen": "An artistic illustration of a brain with arrows indicating biases and omissions, subtle color gradients showing distortion, clean background, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria sensorial retiene información por menos de un segundo y decae en cientos de milisegundos de tiempo.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2020/10/26/53375-474597349_medium.mp4",
+    "prompt_imagen": "A rapid sequence of a bright flash of light captured in a dark room, visualizing the fleeting nature of sensory memory lasting milliseconds, high contrast, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria de trabajo manipula la información para tareas mentales y su capacidad limita el número de elementos que se pueden mantener.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "image",
+    "url_medio": "https://upload.wikimedia.org/wikipedia/commons/5/57/Baddeley_working_memory.jpg",
+    "prompt_imagen": "A person solving a mental arithmetic puzzle on a digital tablet, thought bubbles showing items being manipulated, indicating limited working memory capacity, modern setting, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La memoria a largo plazo almacena información semántica y episódica y permite recuperar datos de manera explícita o implícita.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2023/05/26/164603-830873644_medium.mp4",
+    "prompt_imagen": "A vast archival library with towering shelves of books and digital screens, a figure browsing, symbolizing the storage of semantic and episodic memories, warm ambient light, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  },
+  {
+    "texto": "La mente humana, a través de procesos cognitivos complejos, a menudo engaña a su propio recuerdo y queda abierta a muchos misterios por descubrir, susurta a quien busca entenderla.",
+    "es_nuevo_capitulo": false,
+    "titulo_capitulo": "",
+    "tipo_medio": "video",
+    "url_medio": "https://cdn.pixabay.com/video/2017/06/28/10339-865412856_medium.mp4",
+    "prompt_imagen": "A silhouette of a human head against a star‑filled night sky, constellations forming abstract brain patterns, evoking the mystery of memory, soft glow, 16:9 cinematic, ultra realistic, no text, no words, no logos, no icons"
+  }
+]
