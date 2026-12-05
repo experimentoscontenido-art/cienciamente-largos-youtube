@@ -65,7 +65,7 @@ def validar_video(ruta):
 
 
 def validar_imagen(ruta):
-    if not os.path.exists(ruta) or os.path.getsize(ruta) < 10000:
+    if not os.path.exists(ruta) or os.path.getsize(ruta) < 5000:
         return False
     resultado = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -75,7 +75,7 @@ def validar_imagen(ruta):
     if resultado.returncode != 0:
         return False
     w, h = dimensiones_imagen(ruta)
-    return w >= 400 and h >= 300
+    return w >= 300 and h >= 250
 
 
 def descargar_archivo(url, destino):
@@ -93,6 +93,14 @@ def descargar_archivo(url, destino):
         return False
 
 
+def buscar_imagen_local(carpeta_run, i):
+    for ext in (".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"):
+        ruta = f"{carpeta_run}/escena_{i}{ext}"
+        if os.path.exists(ruta) and validar_imagen(ruta):
+            return ruta
+    return None
+
+
 def extension_imagen_desde_url(url):
     lower = (url or "").split("?")[0].lower()
     if lower.endswith(".png"):
@@ -103,10 +111,11 @@ def extension_imagen_desde_url(url):
 
 
 def obtener_imagen_respaldo(i, escena):
-    ruta_img = f"{carpeta}/medio_{i}.jpg"
-    if os.path.exists(f"{carpeta}/escena_{i}.jpg") and validar_imagen(f"{carpeta}/escena_{i}.jpg"):
-        return f"{carpeta}/escena_{i}.jpg"
+    local = buscar_imagen_local(carpeta, i)
+    if local:
+        return local
 
+    ruta_img = f"{carpeta}/medio_{i}.jpg"
     prompt = escena.get("prompt_imagen") or "scientific documentary scene, dramatic cinematic lighting, ultra detailed, no text, no logos"
     url_poll = (
         "https://image.pollinations.ai/prompt/"
@@ -125,13 +134,13 @@ def obtener_imagen_respaldo(i, escena):
 
 
 def preparar_medio_escena(i, escena):
+    local = buscar_imagen_local(carpeta, i)
+    if local:
+        return "image", local
+
     ruta_vid = f"{carpeta}/medio_{i}.mp4"
     url = escena.get("url_medio", "")
     ruta_img = f"{carpeta}/medio_{i}{extension_imagen_desde_url(url)}"
-
-    if os.path.exists(f"{carpeta}/escena_{i}.jpg") and validar_imagen(f"{carpeta}/escena_{i}.jpg"):
-        return "image", f"{carpeta}/escena_{i}.jpg"
-
     tipo = escena.get("tipo_medio", "image")
 
     if url:
