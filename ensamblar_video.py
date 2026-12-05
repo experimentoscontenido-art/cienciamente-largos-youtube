@@ -171,17 +171,36 @@ def preparar_medio_escena(i, escena):
 def renderizar_imagen_clip(i, ruta_medio, dur_clip, clip_out):
     w, h = dimensiones_imagen(ruta_medio)
     frames = math.ceil(dur_clip * 30) + 5
-    if i % 2 == 0:
-        zp = f"zoompan=z='min(zoom+0.0011,1.15)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+    den = max(frames, 1)
+    modo = i % 4
+
+    if modo == 0:
+        zp = (
+            f"zoompan=z='1.0+0.14*(on/{den})':d={frames}:"
+            f"x='(iw-iw/zoom)*0.65':y='(ih-ih/zoom)*0.45':s=1920x1080:fps=30"
+        )
+    elif modo == 1:
+        zp = (
+            f"zoompan=z='1.14-0.14*(on/{den})':d={frames}:"
+            f"x='(iw-iw/zoom)*0.35':y='(ih-ih/zoom)*0.50':s=1920x1080:fps=30"
+        )
+    elif modo == 2:
+        zp = (
+            f"zoompan=z='1.10+0.06*(on/{den})':d={frames}:"
+            f"x='(iw-iw/zoom)*(0.15+0.70*(on/{den}))':y='(ih-ih/zoom)*0.50':s=1920x1080:fps=30"
+        )
     else:
-        zp = f"zoompan=z='if(lte(zoom,1.0005),1.15,max(1.001,zoom-0.0011))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30"
+        zp = (
+            f"zoompan=z='1.16-0.06*(on/{den})':d={frames}:"
+            f"x='(iw-iw/zoom)*(0.85-0.70*(on/{den}))':y='(ih-ih/zoom)*0.45':s=1920x1080:fps=30"
+        )
 
     if (w / max(h, 1)) < 0.90:
         filtro_img = (
             f"[0:v]split=2[a][b];"
             f"[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=25:5,eq=brightness=-0.12[bg];"
             f"[b]scale=1920:980:force_original_aspect_ratio=decrease[fg];"
-            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,{zp},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,scale=3840:2160,setsar=1,{zp},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
         )
         subprocess.run([
             "ffmpeg", "-y", "-i", ruta_medio,
@@ -194,7 +213,7 @@ def renderizar_imagen_clip(i, ruta_medio, dur_clip, clip_out):
         subprocess.run([
             "ffmpeg", "-y", "-i", ruta_medio,
             "-vf", (
-                "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,"
+                "scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,setsar=1,"
                 f"{zp},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
             ),
             "-an", "-t", f"{dur_clip:.3f}",
