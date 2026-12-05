@@ -93,6 +93,14 @@ def descargar_archivo(url, destino):
         return False
 
 
+def buscar_video_local(carpeta_run, i):
+    for ext in (".mp4", ".mov", ".webm", ".mkv", ".MP4", ".MOV", ".WEBM", ".MKV"):
+        ruta = f"{carpeta_run}/escena_{i}{ext}"
+        if os.path.exists(ruta) and validar_video(ruta):
+            return ruta
+    return None
+
+
 def buscar_imagen_local(carpeta_run, i):
     for ext in (".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"):
         ruta = f"{carpeta_run}/escena_{i}{ext}"
@@ -134,9 +142,13 @@ def obtener_imagen_respaldo(i, escena):
 
 
 def preparar_medio_escena(i, escena):
-    local = buscar_imagen_local(carpeta, i)
-    if local:
-        return "image", local
+    local_vid = buscar_video_local(carpeta, i)
+    if local_vid:
+        return "video", local_vid
+
+    local_img = buscar_imagen_local(carpeta, i)
+    if local_img:
+        return "image", local_img
 
     ruta_vid = f"{carpeta}/medio_{i}.mp4"
     url = escena.get("url_medio", "")
